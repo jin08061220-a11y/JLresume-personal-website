@@ -1,1218 +1,1482 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="zh-CN">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>刘锦 · AdTech Solutions & Data Intelligence</title>
+<title>刘锦 · AdTech &amp; Data Intelligence</title>
 <style>
-  :root {
-    --navy: #1B2A4A;
-    --navy-light: #243761;
-    --gold: #B8965A;
-    --gold-light: #CBA96E;
-    --white: #FFFFFF;
-    --bg: #F8F7F4;
-    --text: #1A1A1A;
-    --text-muted: #6B7280;
-    --border: #E5E0D8;
-    --card-bg: #FFFFFF;
-    --section-gap: 80px;
+/* ══════════════════════════════════════════
+   BUSINESS PROFESSIONAL DESIGN SYSTEM
+   Fog Blue × Sage Green × Warm Beige × Mist
+   Upgraded from Kawaii to Commercial Grade
+══════════════════════════════════════════ */
+@import url('https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600;700&display=swap');
+
+:root {
+  /* ── Brand Palette ── */
+  --fog-blue:        #ADCAD4;
+  --fog-blue-mid:    #7aaabb;
+  --fog-blue-dk:     #3d6e7e;
+  --sage:            #C1D2C1;
+  --sage-deep:       #8aaa8a;
+  --warm-beige:      #DBCAB5;
+  --rose-mist:       #DFD5DB;
+
+  /* ── Background System ── */
+  --bg-page:         #f0f3f5;
+  --bg-card:         #ffffff;
+  --bg-section:      #f6f8f9;
+  --bg-hero-start:   #d8e8ee;
+  --bg-hero-end:     #ede9e4;
+
+  /* ── Typography ── */
+  --text-h:          #1e2d35;
+  --text-body:       #344a55;
+  --text-sub:        #5e7888;
+  --text-muted:      #94aab5;
+  --text-accent:     #3d6e7e;
+
+  /* ── Borders ── */
+  --border-light:    #dfe7ea;
+  --border-mid:      #c2d3d8;
+  --border-accent:   #ADCAD4;
+
+  /* ── Shadows ── */
+  --shadow-sm:       0 1px 6px rgba(30,45,53,0.06);
+  --shadow-md:       0 4px 18px rgba(30,45,53,0.09);
+  --shadow-lg:       0 8px 36px rgba(30,45,53,0.11);
+
+  /* ── Legacy compat (keeps old class names working) ── */
+  --pink:            var(--fog-blue-mid);
+  --pink-light:      #e6eff2;
+  --pink-mid:        var(--fog-blue);
+  --purple:          var(--text-h);
+  --purple-light:    var(--text-sub);
+  --purple-pale:     var(--bg-section);
+  --yg:              var(--sage-deep);
+  --yg-light:        #edf3ed;
+  --sky:             var(--text-accent);
+  --sky-light:       #dde9ed;
+  --gold:            #7a6a58;
+  --cream:           var(--bg-card);
+  --text:            var(--text-body);
+}
+
+/* — Scrollbar — */
+::-webkit-scrollbar { width: 5px; }
+::-webkit-scrollbar-track { background: var(--bg-page); }
+::-webkit-scrollbar-thumb { background: var(--border-mid); border-radius: 4px; }
+::-webkit-scrollbar-thumb:hover { background: var(--fog-blue-mid); }
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: 'Inter', 'Noto Sans SC', 'PingFang SC', -apple-system, sans-serif;
+  font-size: 14px;
+  color: var(--text-body);
+  line-height: 1.78;
+  background-color: var(--bg-page);
+  background-image:
+    radial-gradient(ellipse at 18% 0%, rgba(173,202,212,0.20) 0%, transparent 55%),
+    radial-gradient(ellipse at 82% 100%, rgba(193,210,193,0.16) 0%, transparent 50%);
+  padding-top: 58px;
+}
+
+/* ══ NAV ══ */
+nav {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  z-index: 1000;
+  height: 58px;
+  background: rgba(255,255,255,0.96);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border-bottom: 1px solid var(--border-light);
+  display: flex;
+  align-items: center;
+  padding: 0 28px;
+  gap: 18px;
+  box-shadow: 0 1px 14px rgba(30,45,53,0.07);
+}
+
+.nav-logo {
+  font-family: 'Inter', 'Noto Sans SC', sans-serif;
+  font-size: 17px;
+  font-weight: 600;
+  color: var(--text-h);
+  white-space: nowrap;
+  flex-shrink: 0;
+  letter-spacing: 0.5px;
+}
+
+.nav-links {
+  display: flex;
+  gap: 2px;
+  list-style: none;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+.nav-links a {
+  font-family: 'Inter', 'Noto Sans SC', sans-serif;
+  font-size: 13px;
+  color: var(--text-sub);
+  text-decoration: none;
+  padding: 5px 12px;
+  border-radius: 6px;
+  border: 1px solid transparent;
+  font-weight: 500;
+  transition: background 0.18s, color 0.18s;
+}
+.nav-links a:hover {
+  background: var(--bg-section);
+  color: var(--text-accent);
+}
+
+.nav-dl {
+  margin-left: auto;
+  flex-shrink: 0;
+  font-family: 'Inter', 'Noto Sans SC', sans-serif;
+  font-size: 12.5px;
+  font-weight: 600;
+  color: #fff;
+  background: var(--fog-blue-dk);
+  border: none;
+  border-radius: 6px;
+  padding: 6px 18px;
+  cursor: pointer;
+  letter-spacing: 0.3px;
+  transition: background 0.18s, transform 0.15s, box-shadow 0.15s;
+}
+.nav-dl:hover {
+  background: var(--text-h);
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(30,45,53,0.18);
+}
+
+/* ══ HERO ══ */
+#hero {
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(148deg, #d5e7ed 0%, #e0eaec 38%, #eae6e8 72%, #ece8e3 100%);
+  border-bottom: 1px solid var(--border-light);
+  padding: 66px 24px 54px;
+  text-align: center;
+}
+
+#hero canvas {
+  position: absolute;
+  top: 0; left: 0;
+  width: 100%; height: 100%;
+  pointer-events: none;
+  opacity: 0.06;
+}
+
+.hero-inner {
+  position: relative;
+  z-index: 1;
+}
+
+.hero-name {
+  font-family: 'Inter', 'Noto Sans SC', sans-serif;
+  font-size: 54px;
+  font-weight: 700;
+  color: var(--text-h);
+  letter-spacing: 12px;
+  margin-bottom: 16px;
+  animation: heroFadeUp 0.75s ease both;
+}
+
+.hero-title {
+  font-family: 'Inter', sans-serif;
+  font-size: 15px;
+  font-weight: 400;
+  color: var(--text-sub);
+  letter-spacing: 0.8px;
+  margin-bottom: 28px;
+  min-height: 1.5em;
+  animation: heroFadeUp 0.75s ease 0.18s both;
+}
+.hero-title::after {
+  content: '|';
+  animation: blink 0.8s step-end infinite;
+  color: var(--fog-blue-mid);
+  margin-left: 1px;
+}
+
+.hero-tags {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+  animation: heroFadeUp 0.75s ease 0.36s both;
+}
+
+.hero-tag {
+  background: rgba(255,255,255,0.82);
+  border: 1px solid var(--border-mid);
+  color: var(--text-body);
+  padding: 5px 16px;
+  border-radius: 20px;
+  font-family: 'Inter', 'Noto Sans SC', sans-serif;
+  font-size: 12.5px;
+  font-weight: 500;
+  backdrop-filter: blur(6px);
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+.hero-tag:hover {
+  border-color: var(--fog-blue);
+  box-shadow: var(--shadow-sm);
+}
+
+@keyframes heroFadeUp {
+  from { opacity: 0; transform: translateY(22px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+@keyframes blink {
+  0%, 100% { opacity: 1; }
+  50%       { opacity: 0; }
+}
+
+/* ══ CONTAINER ══ */
+.container {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 36px 18px 56px;
+}
+
+/* ══ SECTION BLOCK ══ */
+.section-block { margin-bottom: 26px; }
+
+/* ══ SECTION HEADER ══ */
+.section-head {
+  background: var(--bg-card);
+  border-left: 3px solid var(--fog-blue);
+  border-bottom: 1px solid var(--border-light);
+  padding: 10px 18px;
+  margin-bottom: 16px;
+  border-radius: 0 8px 0 0;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  box-shadow: var(--shadow-sm);
+}
+.section-head h2 {
+  font-family: 'Inter', 'Noto Sans SC', sans-serif;
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--text-h);
+  letter-spacing: 0.4px;
+}
+.section-head .sec-en {
+  font-family: 'Inter', sans-serif;
+  font-size: 11px;
+  color: var(--text-muted);
+  font-weight: 400;
+  text-transform: uppercase;
+  letter-spacing: 0.8px;
+}
+.section-head .sec-ico { font-size: 16px; opacity: 0.7; }
+
+/* ══ CARD ══ */
+.card {
+  background: var(--bg-card);
+  border: 1px solid var(--border-light);
+  border-radius: 10px;
+  padding: 20px 24px;
+  margin-bottom: 14px;
+  box-shadow: var(--shadow-sm);
+}
+
+/* ══ ADVANTAGE ══ */
+.advantage-text {
+  font-family: 'Noto Sans SC', 'Inter', sans-serif;
+  font-size: 14px;
+  line-height: 2.05;
+  color: var(--text-body);
+}
+.advantage-text strong { color: var(--text-accent); font-weight: 600; }
+
+/* ══ SKILLS GRID ══ */
+.skills-grid {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 8px;
+}
+
+.skill-cat-box {
+  background: var(--bg-section);
+  border: 1px solid var(--border-light);
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.skill-cat-head {
+  background: var(--bg-card);
+  border-bottom: 1px solid var(--border-light);
+  padding: 9px 11px;
+  font-family: 'Inter', 'Noto Sans SC', sans-serif;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--text-h);
+  cursor: pointer;
+  user-select: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.skill-cat-head .scat-arrow {
+  font-size: 10px;
+  transition: transform 0.25s;
+  display: inline-block;
+  color: var(--text-muted);
+}
+.skill-cat-box.sk-open .scat-arrow { transform: rotate(180deg); }
+
+.skill-tags-inner {
+  padding: 8px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+
+.k-tag {
+  background: rgba(255,255,255,0.9);
+  border: 1px solid var(--border-mid);
+  color: var(--text-sub);
+  padding: 3px 9px;
+  border-radius: 4px;
+  font-size: 11.5px;
+  font-family: 'Inter', 'Noto Sans SC', sans-serif;
+  transition: background 0.15s, color 0.15s, border-color 0.15s;
+  cursor: default;
+}
+.k-tag:hover { background: var(--fog-blue-dk); color: #fff; border-color: var(--fog-blue-dk); }
+
+/* ══ TABLET (≤768px) ══ */
+@media (max-width: 768px) {
+  /* Skills accordion */
+  .skills-grid { grid-template-columns: repeat(2, 1fr); }
+  .skill-tags-inner { display: none; }
+  .skill-cat-box.sk-open .skill-tags-inner { display: flex; }
+
+  /* Education: 2-col on tablet */
+  .edu-grid { grid-template-columns: repeat(2, 1fr); }
+
+  /* Project stats: allow wrapping cleanly */
+  .project-stats { gap: 7px; }
+  .stat-item { min-width: 72px; }
+
+  /* Container breathing room */
+  .container { padding: 28px 22px 52px; }
+
+  /* Section head */
+  .section-head h2 { font-size: 16px; }
+}
+
+/* ══ TIMELINE ══ */
+.timeline {
+  padding-left: 22px;
+  position: relative;
+}
+.timeline::before {
+  content: '';
+  position: absolute;
+  left: 7px; top: 0; bottom: 0;
+  width: 1.5px;
+  background: linear-gradient(to bottom, var(--fog-blue), var(--rose-mist));
+}
+
+.timeline-item {
+  position: relative;
+  margin-bottom: 24px;
+}
+.timeline-item:last-child { margin-bottom: 0; }
+
+.timeline-dot {
+  position: absolute;
+  left: -24px; top: 16px;
+  width: 11px; height: 11px;
+  border-radius: 50%;
+  background: var(--fog-blue);
+  border: 2px solid #fff;
+  box-shadow: 0 0 0 2px var(--fog-blue);
+}
+
+.job-header {
+  background: var(--bg-card);
+  border: 1px solid var(--border-light);
+  border-left: 3px solid var(--fog-blue);
+  border-radius: 0 8px 8px 0;
+  padding: 12px 18px;
+  cursor: pointer;
+  box-shadow: var(--shadow-sm);
+  transition: background 0.15s, box-shadow 0.15s;
+}
+.job-header:hover { background: var(--bg-section); box-shadow: var(--shadow-md); }
+
+.job-company {
+  font-family: 'Inter', 'Noto Sans SC', sans-serif;
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--text-h);
+  margin-bottom: 2px;
+}
+.job-role {
+  font-size: 13px;
+  color: var(--text-accent);
+  margin-bottom: 8px;
+}
+.job-meta {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  align-items: center;
+}
+.job-period {
+  font-size: 12px;
+  color: var(--text-sub);
+  background: var(--bg-section);
+  padding: 2px 10px;
+  border-radius: 4px;
+  border: 1px solid var(--border-light);
+  font-family: 'Inter', sans-serif;
+}
+.job-loc { font-size: 12px; color: var(--text-muted); }
+
+.expand-btn {
+  font-family: 'Inter', 'Noto Sans SC', sans-serif;
+  font-size: 12px;
+  color: var(--text-accent);
+  background: rgba(173,202,212,0.10);
+  border: 1px solid var(--border-accent);
+  border-radius: 5px;
+  padding: 3px 12px;
+  cursor: pointer;
+  transition: background 0.15s, color 0.15s, border-color 0.15s;
+}
+.expand-btn:hover { background: var(--fog-blue-dk); color: #fff; border-color: var(--fog-blue-dk); }
+
+.timeline-content {
+  overflow: hidden;
+  max-height: 0;
+  opacity: 0;
+  transition: max-height 0.45s ease, opacity 0.3s ease, margin-top 0.3s ease;
+  margin-top: 0;
+  padding: 0 4px;
+}
+.timeline-content.open {
+  max-height: 3500px;
+  opacity: 1;
+  margin-top: 12px;
+}
+
+/* ══ ACHIEVEMENT GRID ══ */
+.achievement-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 8px;
+  margin-bottom: 18px;
+}
+.achievement-box {
+  background: var(--bg-section);
+  border: 1px solid var(--border-light);
+  border-radius: 8px;
+  padding: 12px 8px;
+  text-align: center;
+}
+.achievement-num {
+  font-family: 'Inter', sans-serif;
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--fog-blue-dk);
+  display: block;
+  line-height: 1.1;
+}
+.achievement-label {
+  font-family: 'Noto Sans SC', sans-serif;
+  font-size: 11px;
+  color: var(--text-muted);
+  margin-top: 4px;
+}
+
+/* ══ SUB HEAD ══ */
+.sub-head {
+  font-family: 'Inter', 'Noto Sans SC', sans-serif;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text-accent);
+  background: rgba(173,202,212,0.08);
+  border-left: 2.5px solid var(--fog-blue);
+  padding: 4px 10px;
+  margin: 16px 0 8px;
+  border-radius: 0 4px 4px 0;
+  letter-spacing: 0.3px;
+}
+
+/* ══ BULLET LIST ══ */
+.bullet-list {
+  list-style: none;
+  padding: 0;
+  margin: 6px 0;
+}
+.bullet-list li {
+  position: relative;
+  padding-left: 16px;
+  font-size: 13px;
+  font-family: 'Noto Sans SC', 'Inter', sans-serif;
+  color: var(--text-body);
+  line-height: 1.95;
+  margin-bottom: 5px;
+}
+.bullet-list li::before {
+  content: '·';
+  position: absolute;
+  left: 2px; top: 0;
+  font-size: 20px;
+  color: var(--fog-blue-mid);
+  line-height: 1.55;
+}
+.bullet-list li strong { color: var(--text-accent); font-weight: 600; }
+
+/* ══ INFOBOX ══ */
+.infobox {
+  background: rgba(173,202,212,0.06);
+  border: 1px solid var(--border-light);
+  border-left: 3px solid var(--fog-blue);
+  border-radius: 0 8px 8px 0;
+  padding: 12px 16px;
+  margin-bottom: 14px;
+  font-size: 13px;
+  font-family: 'Noto Sans SC', sans-serif;
+  color: var(--text-body);
+  line-height: 1.95;
+}
+.infobox strong { color: var(--text-accent); font-weight: 600; }
+
+/* ══ PROJECT CARD ══ */
+.project-card {
+  border: 1px solid var(--border-light);
+  border-radius: 10px;
+  overflow: hidden;
+  margin-bottom: 20px;
+  background: var(--bg-card);
+  box-shadow: var(--shadow-sm);
+  transition: box-shadow 0.22s, transform 0.22s;
+}
+.project-card:hover {
+  box-shadow: var(--shadow-md);
+  transform: translateY(-2px);
+}
+
+.project-header {
+  background: linear-gradient(155deg, #edf3f6 0%, #f3f6f7 100%);
+  border-bottom: 1px solid var(--border-light);
+  padding: 16px 20px;
+}
+.project-badge {
+  font-family: 'Inter', sans-serif;
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--text-sub);
+  background: rgba(255,255,255,0.85);
+  border: 1px solid var(--border-mid);
+  padding: 3px 12px;
+  border-radius: 4px;
+  display: inline-block;
+  margin-bottom: 8px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+.project-title {
+  font-family: 'Inter', 'Noto Sans SC', sans-serif;
+  font-size: 18px;
+  font-weight: 600;
+  color: var(--text-h);
+  margin-bottom: 4px;
+}
+.project-subtitle {
+  font-size: 12.5px;
+  color: var(--text-sub);
+  font-family: 'Noto Sans SC', sans-serif;
+}
+
+.project-stats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 12px 18px;
+  background: var(--bg-section);
+  border-bottom: 1px solid var(--border-light);
+}
+.stat-item {
+  flex: 1;
+  min-width: 80px;
+  text-align: center;
+  background: var(--bg-card);
+  border: 1px solid var(--border-light);
+  border-radius: 8px;
+  padding: 10px 6px;
+}
+.stat-num {
+  font-family: 'Inter', sans-serif;
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--fog-blue-dk);
+  line-height: 1.1;
+}
+.stat-num span { color: var(--text-sub); font-size: 13px; font-weight: 500; }
+.stat-label { font-size: 11px; color: var(--text-muted); margin-top: 3px; font-family: 'Noto Sans SC', sans-serif; }
+
+.project-body { padding: 8px 18px 16px; }
+
+/* ══ ACCORDION ══ */
+.accordion-item { border-bottom: 1px solid var(--border-light); }
+.accordion-item:last-child { border-bottom: none; }
+
+.accordion-trigger {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 11px 0;
+  background: none;
+  border: none;
+  cursor: pointer;
+  text-align: left;
+  gap: 10px;
+  transition: opacity 0.15s;
+}
+.accordion-trigger:hover { opacity: 0.8; }
+.accordion-left {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.accordion-num {
+  width: 22px; height: 22px;
+  border-radius: 4px;
+  background: var(--fog-blue);
+  color: #fff;
+  font-family: 'Inter', sans-serif;
+  font-size: 11px;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+.accordion-title {
+  font-family: 'Inter', 'Noto Sans SC', sans-serif;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--text-h);
+  text-align: left;
+}
+.accordion-icon {
+  font-size: 11px;
+  color: var(--text-muted);
+  transition: transform 0.25s;
+  flex-shrink: 0;
+}
+.accordion-icon.open { transform: rotate(180deg); }
+
+.accordion-content {
+  overflow: hidden;
+  max-height: 0;
+  opacity: 0;
+  padding: 0 0 0 32px;
+  transition: max-height 0.4s ease, opacity 0.3s ease, padding-bottom 0.3s ease;
+}
+.accordion-content.open {
+  max-height: 1500px;
+  opacity: 1;
+  padding: 0 0 14px 32px;
+}
+.accordion-content p {
+  font-size: 13px;
+  font-family: 'Noto Sans SC', 'Inter', sans-serif;
+  color: var(--text-body);
+  line-height: 1.95;
+  margin-bottom: 8px;
+}
+.accordion-content p:last-child { margin-bottom: 0; }
+.accordion-content strong { color: var(--text-accent); font-weight: 600; }
+.highlight { color: var(--fog-blue-dk); font-weight: 600; }
+
+/* ══ EDUCATION GRID ══ */
+.edu-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+}
+.edu-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border-light);
+  border-top: 3px solid var(--fog-blue);
+  border-radius: 8px;
+  padding: 16px;
+  box-shadow: var(--shadow-sm);
+  transition: border-top-color 0.2s, transform 0.2s, box-shadow 0.2s;
+}
+.edu-card:hover {
+  border-top-color: var(--fog-blue-dk);
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-md);
+}
+
+.edu-degree {
+  font-family: 'Inter', sans-serif;
+  font-size: 10.5px;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  margin-bottom: 5px;
+  font-weight: 500;
+}
+.edu-school {
+  font-family: 'Inter', 'Noto Sans SC', sans-serif;
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--text-h);
+  margin-bottom: 3px;
+}
+.edu-major { font-size: 13px; color: var(--text-sub); margin-bottom: 8px; }
+.edu-period {
+  font-size: 11.5px;
+  color: var(--text-sub);
+  background: var(--bg-section);
+  display: inline-block;
+  padding: 2px 10px;
+  border-radius: 4px;
+  border: 1px solid var(--border-light);
+  margin-bottom: 10px;
+  font-family: 'Inter', sans-serif;
+}
+.edu-badges { display: flex; flex-wrap: wrap; gap: 4px; }
+.edu-badge {
+  font-family: 'Inter', 'Noto Sans SC', sans-serif;
+  font-size: 11px;
+  background: rgba(173,202,212,0.10);
+  border: 1px solid var(--border-mid);
+  color: var(--text-sub);
+  padding: 2px 9px;
+  border-radius: 4px;
+}
+.edu-badge.gold {
+  background: rgba(219,202,181,0.22);
+  border-color: var(--warm-beige);
+  color: #7a6248;
+  font-weight: 600;
+}
+
+/* ══ CERTS GRID ══ */
+.certs-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  gap: 10px;
+}
+.cert-item {
+  background: var(--bg-card);
+  border: 1px solid var(--border-light);
+  border-radius: 8px;
+  padding: 14px 16px;
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  box-shadow: var(--shadow-sm);
+  transition: border-color 0.2s, transform 0.2s, box-shadow 0.2s;
+}
+.cert-item:hover {
+  border-color: var(--fog-blue);
+  transform: translateY(-1px);
+  box-shadow: var(--shadow-md);
+}
+.cert-ico { font-size: 22px; flex-shrink: 0; line-height: 1.3; opacity: 0.8; }
+.cert-name {
+  font-family: 'Inter', 'Noto Sans SC', sans-serif;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text-h);
+  margin-bottom: 3px;
+}
+.cert-desc { font-size: 12px; color: var(--text-sub); line-height: 1.6; font-family: 'Noto Sans SC', sans-serif; }
+
+/* ══ DIVIDER ══ */
+.star-sep {
+  text-align: center;
+  color: var(--border-mid);
+  font-size: 12px;
+  letter-spacing: 8px;
+  margin: 32px 0;
+  user-select: none;
+}
+
+/* ══ SCROLL FADE-IN ══ */
+.fade-in {
+  opacity: 0;
+  transform: translateY(22px);
+  transition: opacity 0.62s ease, transform 0.62s ease;
+}
+.fade-in.visible { opacity: 1; transform: translateY(0); }
+
+/* ══ FOOTER ══ */
+footer {
+  background: var(--text-h);
+  border-top: 1px solid rgba(255,255,255,0.06);
+  text-align: center;
+  padding: 26px 20px;
+  font-family: 'Inter', 'Noto Sans SC', sans-serif;
+  font-size: 13px;
+  color: rgba(255,255,255,0.60);
+}
+footer .ft-name { color: rgba(255,255,255,0.92); font-weight: 600; }
+footer .ft-sub { font-size: 11.5px; color: rgba(255,255,255,0.32); margin-top: 6px; }
+
+/* ══ DECORATIONS (neutralized) ══ */
+@keyframes float-bear {
+  0%, 100% { transform: translateY(0px); }
+  50%       { transform: translateY(-6px); }
+}
+@keyframes float-bear2 {
+  0%, 100% { transform: translateY(0px); }
+  50%       { transform: translateY(-4px); }
+}
+
+.hero-bears {
+  margin-top: 24px;
+  display: flex;
+  justify-content: center;
+  align-items: flex-end;
+  gap: 36px;
+  animation: heroFadeUp 0.75s ease 0.54s both;
+  opacity: 0.38;
+  filter: grayscale(0.7) saturate(0.5);
+}
+.hero-bear {
+  display: inline-block;
+  cursor: default;
+  animation: float-bear 4s ease-in-out infinite;
+}
+.hero-bear:nth-child(2) {
+  animation-name: float-bear2;
+  animation-delay: 1s;
+}
+.hero-bear svg {
+  filter: drop-shadow(0 3px 10px rgba(80,110,120,0.18));
+  transition: transform 0.3s ease;
+}
+.hero-bear:hover svg { transform: scale(1.06); }
+
+/* ══ SECTION DIVIDER (cute-sep → clean rule) ══ */
+.cute-sep {
+  display: flex;
+  align-items: center;
+  gap: 0;
+  margin: 30px 0;
+  user-select: none;
+}
+.cute-sep-line {
+  flex: 1;
+  height: 1px;
+  background: var(--border-light) !important;
+}
+.cute-sep-deco {
+  display: none;
+}
+.cute-heart {
+  display: none;
+}
+.cute-sep svg { display: none; }
+
+.footer-chars { display: none; }
+
+/* ══ PRINT ══ */
+@media print {
+  body { background: white !important; padding-top: 0; }
+  nav { display: none !important; }
+  .timeline-content, .accordion-content {
+    max-height: 9999px !important;
+    opacity: 1 !important;
+    padding-bottom: 12px !important;
   }
+  .skill-tags-inner { display: flex !important; }
+  .fade-in { opacity: 1 !important; transform: none !important; }
+  .expand-btn { display: none !important; }
+  .project-card { break-inside: avoid; box-shadow: none !important; }
+  footer { background: #f0f3f5 !important; color: var(--text-sub) !important; }
+}
 
-  * { margin: 0; padding: 0; box-sizing: border-box; }
+/* ══════════════════════════════════════════════
+   MOBILE OPTIMIZATION · 360–640px
+   商务移动端全面优化 · 2026
+══════════════════════════════════════════════ */
+@media (max-width: 640px) {
 
-  html { scroll-behavior: smooth; }
+  /* ─── BODY & BASE ─── */
+  body { padding-top: 54px; font-size: 15px; }
 
-  body {
-    font-family: -apple-system, 'PingFang SC', 'Noto Sans SC', 'Helvetica Neue', Arial, sans-serif;
-    background: var(--bg);
-    color: var(--text);
-    line-height: 1.7;
-    font-size: 15px;
-  }
-
-  /* ====== NAV ====== */
+  /* ─── NAVIGATION ─── */
   nav {
-    position: fixed;
-    top: 0;
-    left: 0;
-    right: 0;
-    z-index: 1000;
-    background: rgba(27, 42, 74, 0.97);
-    backdrop-filter: blur(12px);
-    border-bottom: 1px solid rgba(184, 150, 90, 0.25);
+    height: 54px;
+    padding: 0 20px;
+    gap: 8px;
   }
-
-  .nav-inner {
-    max-width: 1100px;
-    margin: 0 auto;
-    padding: 0 24px;
+  .nav-logo { font-size: 15.5px; letter-spacing: 0.2px; }
+  .nav-links { display: none; }
+  .nav-dl {
+    font-size: 12px;
+    padding: 0 15px;
+    height: 34px;
     display: flex;
     align-items: center;
-    justify-content: space-between;
-    height: 56px;
+    border-radius: 7px;
+    white-space: nowrap;
   }
 
-  .nav-brand {
-    color: var(--gold);
-    font-weight: 700;
-    font-size: 17px;
-    letter-spacing: 0.04em;
-    text-decoration: none;
-  }
-
-  .nav-links {
-    display: flex;
-    gap: 28px;
-    list-style: none;
-  }
-
-  .nav-links a {
-    color: rgba(255,255,255,0.8);
-    text-decoration: none;
-    font-size: 13px;
-    letter-spacing: 0.03em;
-    transition: color 0.2s;
-    font-weight: 500;
-  }
-
-  .nav-links a:hover { color: var(--gold); }
-
-  .nav-menu-btn {
-    display: none;
-    background: none;
-    border: none;
-    cursor: pointer;
-    padding: 4px;
-    color: rgba(255,255,255,0.8);
-    flex-direction: column;
-    gap: 5px;
-  }
-
-  .nav-menu-btn span {
-    display: block;
-    width: 22px;
-    height: 2px;
-    background: currentColor;
-    transition: 0.3s;
-  }
-
-  /* ====== HERO ====== */
-  .hero {
-    background: linear-gradient(135deg, #0F1D33 0%, var(--navy) 50%, #243761 100%);
-    padding: 140px 24px 80px;
-    text-align: center;
-    position: relative;
-    overflow: hidden;
-  }
-
-  .hero::before {
-    content: '';
-    position: absolute;
-    top: -50%;
-    left: -50%;
-    width: 200%;
-    height: 200%;
-    background: radial-gradient(ellipse at 60% 40%, rgba(184,150,90,0.08) 0%, transparent 60%);
-    pointer-events: none;
-  }
-
+  /* ─── HERO ─── */
+  #hero { padding: 42px 20px 36px; }
   .hero-name {
-    font-size: clamp(44px, 8vw, 72px);
-    font-weight: 800;
-    color: var(--white);
-    letter-spacing: 0.12em;
-    margin-bottom: 10px;
-    position: relative;
+    font-size: 34px;
+    letter-spacing: 6px;
+    margin-bottom: 13px;
+    line-height: 1.12;
   }
-
-  .hero-en {
-    font-size: clamp(14px, 2vw, 18px);
-    color: var(--gold);
-    letter-spacing: 0.15em;
-    font-weight: 400;
-    margin-bottom: 28px;
-    text-transform: uppercase;
-  }
-
-  .hero-tags {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: center;
-    gap: 10px;
-    margin-bottom: 36px;
-  }
-
-  .hero-tag {
-    background: rgba(184, 150, 90, 0.15);
-    border: 1px solid rgba(184, 150, 90, 0.4);
-    color: var(--gold-light);
-    padding: 6px 16px;
-    border-radius: 20px;
+  .hero-title {
     font-size: 13px;
-    font-weight: 600;
-    letter-spacing: 0.04em;
-  }
-
-  .hero-contacts {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: center;
-    gap: 20px;
-  }
-
-  .hero-contact-item {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    color: rgba(255,255,255,0.75);
-    font-size: 14px;
-  }
-
-  .hero-contact-item svg {
-    width: 16px;
-    height: 16px;
-    color: var(--gold);
-    flex-shrink: 0;
-  }
-
-  .btn-download {
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-    margin-top: 36px;
-    padding: 12px 28px;
-    background: var(--gold);
-    color: var(--navy);
-    border: none;
-    border-radius: 4px;
-    font-size: 14px;
-    font-weight: 700;
-    cursor: pointer;
-    letter-spacing: 0.06em;
-    transition: background 0.2s, transform 0.15s;
-    text-transform: uppercase;
-  }
-
-  .btn-download:hover {
-    background: var(--gold-light);
-    transform: translateY(-1px);
-  }
-
-  /* ====== SECTION WRAPPER ====== */
-  .section {
-    padding: var(--section-gap) 24px;
-  }
-
-  .section-inner {
-    max-width: 1000px;
-    margin: 0 auto;
-  }
-
-  .section-title {
-    font-size: 13px;
-    font-weight: 700;
-    letter-spacing: 0.18em;
-    text-transform: uppercase;
-    color: var(--gold);
-    margin-bottom: 10px;
-  }
-
-  .section-heading {
-    font-size: clamp(24px, 4vw, 32px);
-    font-weight: 800;
-    color: var(--navy);
-    margin-bottom: 10px;
-  }
-
-  .gold-divider {
-    width: 48px;
-    height: 3px;
-    background: var(--gold);
-    border-radius: 2px;
-    margin-bottom: 36px;
-  }
-
-  /* ====== CORE ADVANTAGE ====== */
-  .advantage-section { background: var(--white); }
-
-  .advantage-card {
-    background: linear-gradient(135deg, var(--navy) 0%, #1e3055 100%);
-    border-radius: 12px;
-    padding: 36px 40px;
-    color: var(--white);
-    position: relative;
-    overflow: hidden;
-  }
-
-  .advantage-card::before {
-    content: '';
-    position: absolute;
-    top: -60px;
-    right: -60px;
-    width: 200px;
-    height: 200px;
-    border-radius: 50%;
-    background: rgba(184, 150, 90, 0.08);
-  }
-
-  .advantage-card p {
-    font-size: 15.5px;
-    line-height: 1.95;
-    color: rgba(255,255,255,0.88);
-    position: relative;
-  }
-
-  .advantage-card p strong {
-    color: var(--gold-light);
-    font-weight: 700;
-  }
-
-  /* ====== SKILLS ====== */
-  .skills-section { background: var(--bg); }
-
-  .skills-grid {
-    display: grid;
-    grid-template-columns: repeat(5, 1fr);
-    gap: 16px;
-  }
-
-  .skill-category {
-    background: var(--white);
-    border-radius: 10px;
-    padding: 24px;
-    border-top: 3px solid var(--gold);
-    box-shadow: 0 2px 12px rgba(0,0,0,0.05);
-    transition: box-shadow 0.2s, transform 0.2s;
-  }
-
-  .skill-category:hover {
-    box-shadow: 0 6px 24px rgba(27, 42, 74, 0.12);
-    transform: translateY(-2px);
-  }
-
-  .skill-cat-title {
-    font-size: 12px;
-    font-weight: 700;
-    letter-spacing: 0.12em;
-    text-transform: uppercase;
-    color: var(--navy);
-    margin-bottom: 14px;
-    padding-bottom: 10px;
-    border-bottom: 1px solid var(--border);
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-  }
-
-  .skill-cat-chevron {
-    display: none;
-    width: 16px;
-    height: 16px;
-    color: var(--gold);
-    transition: transform 0.3s;
-    flex-shrink: 0;
-  }
-
-  .skill-category.sk-open .skill-cat-chevron {
-    transform: rotate(180deg);
-  }
-
-  .skill-tags {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 7px;
-  }
-
-  .skill-tag {
-    background: #EEF0F5;
-    color: var(--navy);
-    padding: 4px 11px;
-    border-radius: 4px;
-    font-size: 12.5px;
-    font-weight: 500;
-    transition: background 0.2s, color 0.2s;
-  }
-
-  .skill-tag:hover {
-    background: var(--navy);
-    color: var(--white);
-  }
-
-  /* ====== TIMELINE ====== */
-  .experience-section { background: var(--white); }
-
-  .timeline {
-    position: relative;
-    padding-left: 32px;
-  }
-
-  .timeline::before {
-    content: '';
-    position: absolute;
-    left: 8px;
-    top: 4px;
-    bottom: 4px;
-    width: 2px;
-    background: linear-gradient(to bottom, var(--gold), rgba(184,150,90,0.15));
-  }
-
-  .timeline-item {
-    position: relative;
-    margin-bottom: 48px;
-  }
-
-  .timeline-item:last-child { margin-bottom: 0; }
-
-  .timeline-dot {
-    position: absolute;
-    left: -28px;
-    top: 6px;
-    width: 14px;
-    height: 14px;
-    border-radius: 50%;
-    background: var(--gold);
-    border: 3px solid var(--white);
-    box-shadow: 0 0 0 2px var(--gold);
-  }
-
-  .timeline-header {
-    cursor: pointer;
-    user-select: none;
-  }
-
-  .timeline-meta {
-    display: flex;
-    align-items: baseline;
-    gap: 12px;
-    flex-wrap: wrap;
-    margin-bottom: 4px;
-  }
-
-  .timeline-company {
-    font-size: 18px;
-    font-weight: 800;
-    color: var(--navy);
-  }
-
-  .timeline-role {
-    font-size: 14px;
-    color: var(--gold);
-    font-weight: 600;
-  }
-
-  .timeline-period {
-    font-size: 12.5px;
-    color: var(--text-muted);
-    background: #F0EDE8;
-    padding: 2px 10px;
-    border-radius: 20px;
-    font-weight: 500;
-    margin-left: auto;
-  }
-
-  .timeline-location {
-    font-size: 12.5px;
-    color: var(--text-muted);
-    margin-bottom: 12px;
-  }
-
-  .expand-btn {
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
-    font-size: 12.5px;
-    color: var(--gold);
-    font-weight: 600;
-    letter-spacing: 0.05em;
-    margin-top: 8px;
-    cursor: pointer;
-    background: none;
-    border: none;
-    padding: 0;
-    transition: color 0.2s;
-  }
-
-  .expand-btn:hover { color: var(--gold-light); }
-
-  .expand-btn .chevron {
-    transition: transform 0.3s;
-    display: inline-block;
-  }
-
-  .expand-btn.open .chevron { transform: rotate(180deg); }
-
-  .timeline-content {
-    display: none;
-    margin-top: 16px;
-    animation: fadeIn 0.3s ease;
-  }
-
-  .timeline-content.open { display: block; }
-
-  @keyframes fadeIn {
-    from { opacity: 0; transform: translateY(-8px); }
-    to { opacity: 1; transform: translateY(0); }
-  }
-
-  /* ====== PROJECT CARDS ====== */
-  .projects-section { background: var(--bg); }
-
-  .project-card {
-    background: var(--white);
-    border-radius: 12px;
-    overflow: hidden;
-    margin-bottom: 32px;
-    box-shadow: 0 4px 20px rgba(0,0,0,0.07);
-    border: 1px solid var(--border);
-  }
-
-  .project-card-header {
-    background: linear-gradient(135deg, var(--navy) 0%, #1e3055 100%);
-    padding: 28px 32px;
-    position: relative;
-    overflow: hidden;
-  }
-
-  .project-card-header::after {
-    content: '';
-    position: absolute;
-    bottom: 0;
-    left: 0;
-    right: 0;
-    height: 3px;
-    background: linear-gradient(to right, var(--gold), var(--gold-light));
-  }
-
-  .project-badge {
-    display: inline-block;
-    background: rgba(184, 150, 90, 0.2);
-    border: 1px solid rgba(184, 150, 90, 0.4);
-    color: var(--gold-light);
-    padding: 3px 12px;
-    border-radius: 20px;
-    font-size: 11px;
-    font-weight: 700;
-    letter-spacing: 0.1em;
-    text-transform: uppercase;
-    margin-bottom: 12px;
-  }
-
-  .project-title {
-    font-size: 22px;
-    font-weight: 800;
-    color: var(--white);
-    margin-bottom: 6px;
-  }
-
-  .project-subtitle {
-    font-size: 13.5px;
-    color: rgba(255,255,255,0.65);
-  }
-
-  .project-stats {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 16px;
-    padding: 20px 32px;
-    background: #F5F3F0;
-    border-bottom: 1px solid var(--border);
-  }
-
-  .stat-item {
-    text-align: center;
-    flex: 1;
-    min-width: 100px;
-  }
-
-  .stat-number {
-    font-size: clamp(20px, 3vw, 28px);
-    font-weight: 900;
-    color: var(--navy);
-    line-height: 1.1;
-    letter-spacing: -0.01em;
-  }
-
-  .stat-number span {
-    color: var(--gold);
-  }
-
-  .stat-label {
-    font-size: 11px;
-    color: var(--text-muted);
-    margin-top: 3px;
-    font-weight: 500;
-    letter-spacing: 0.04em;
-  }
-
-  .project-body {
-    padding: 0 32px 24px;
-  }
-
-  /* Accordion */
-  .accordion-item {
-    border-bottom: 1px solid var(--border);
-  }
-
-  .accordion-item:last-child { border-bottom: none; }
-
-  .accordion-trigger {
-    width: 100%;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    padding: 16px 0;
-    background: none;
-    border: none;
-    cursor: pointer;
-    text-align: left;
-    gap: 12px;
-  }
-
-  .accordion-trigger-left {
-    display: flex;
-    align-items: center;
-    gap: 12px;
-  }
-
-  .accordion-num {
-    width: 26px;
-    height: 26px;
-    border-radius: 50%;
-    background: var(--navy);
-    color: var(--gold);
-    font-size: 12px;
-    font-weight: 800;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    flex-shrink: 0;
-  }
-
-  .accordion-title {
-    font-size: 14.5px;
-    font-weight: 700;
-    color: var(--navy);
-  }
-
-  .accordion-icon {
-    width: 18px;
-    height: 18px;
-    color: var(--gold);
-    transition: transform 0.3s;
-    flex-shrink: 0;
-  }
-
-  .accordion-icon.open { transform: rotate(180deg); }
-
-  .accordion-content {
-    display: none;
-    padding: 0 0 20px 38px;
-    animation: fadeIn 0.25s ease;
-  }
-
-  .accordion-content.open { display: block; }
-
-  .accordion-content p {
-    font-size: 14px;
-    color: #374151;
-    line-height: 1.85;
-    margin-bottom: 10px;
-  }
-
-  .accordion-content p:last-child { margin-bottom: 0; }
-
-  .accordion-content strong {
-    color: var(--navy);
-    font-weight: 700;
-  }
-
-  .accordion-content .highlight {
-    color: var(--gold);
-    font-weight: 700;
-  }
-
-  /* ====== BULLETS ====== */
-  .bullet-list {
-    list-style: none;
-    padding: 0;
-  }
-
-  .bullet-list li {
-    position: relative;
-    padding-left: 18px;
-    font-size: 14px;
-    color: #374151;
-    line-height: 1.85;
-    margin-bottom: 6px;
-  }
-
-  .bullet-list li::before {
-    content: '';
-    position: absolute;
-    left: 0;
-    top: 11px;
-    width: 6px;
-    height: 2px;
-    background: var(--gold);
-  }
-
-  .bullet-list li strong {
-    color: var(--navy);
-    font-weight: 700;
-  }
-
-  /* ====== EDUCATION ====== */
-  .education-section { background: var(--white); }
-
-  .edu-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-    gap: 20px;
-  }
-
-  .edu-card {
-    background: var(--bg);
-    border-radius: 10px;
-    padding: 24px;
-    border-left: 4px solid var(--gold);
-    transition: box-shadow 0.2s, transform 0.2s;
-    position: relative;
-  }
-
-  .edu-card:hover {
-    box-shadow: 0 6px 24px rgba(27,42,74,0.1);
-    transform: translateY(-2px);
-  }
-
-  .edu-degree {
-    font-size: 11px;
-    font-weight: 700;
-    letter-spacing: 0.12em;
-    text-transform: uppercase;
-    color: var(--gold);
-    margin-bottom: 6px;
-  }
-
-  .edu-school {
-    font-size: 18px;
-    font-weight: 800;
-    color: var(--navy);
-    margin-bottom: 4px;
-  }
-
-  .edu-major {
-    font-size: 14px;
-    color: var(--text-muted);
-    margin-bottom: 12px;
-  }
-
-  .edu-period {
-    font-size: 12px;
-    color: var(--text-muted);
-    font-weight: 500;
-  }
-
-  .edu-honours {
-    margin-top: 10px;
-    display: flex;
-    flex-wrap: wrap;
-    gap: 6px;
-  }
-
-  .edu-badge {
-    background: rgba(27,42,74,0.07);
-    color: var(--navy);
-    font-size: 12px;
-    font-weight: 600;
-    padding: 3px 10px;
-    border-radius: 4px;
-  }
-
-  .edu-badge.gold {
-    background: rgba(184,150,90,0.15);
-    color: #7A5E2A;
-  }
-
-  /* ====== CERTS ====== */
-  .certs-section { background: var(--bg); }
-
-  .certs-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-    gap: 16px;
-  }
-
-  .cert-item {
-    background: var(--white);
-    border-radius: 8px;
-    padding: 18px 20px;
-    display: flex;
-    align-items: flex-start;
-    gap: 14px;
-    border: 1px solid var(--border);
-    transition: border-color 0.2s, box-shadow 0.2s;
-  }
-
-  .cert-item:hover {
-    border-color: var(--gold);
-    box-shadow: 0 4px 14px rgba(184,150,90,0.1);
-  }
-
-  .cert-icon {
-    width: 36px;
-    height: 36px;
-    background: rgba(184,150,90,0.12);
-    border-radius: 8px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    flex-shrink: 0;
-    color: var(--gold);
-  }
-
-  .cert-icon svg { width: 18px; height: 18px; }
-
-  .cert-content { flex: 1; }
-
-  .cert-name {
-    font-size: 14px;
-    font-weight: 700;
-    color: var(--navy);
-    margin-bottom: 2px;
-  }
-
-  .cert-desc {
-    font-size: 12.5px;
-    color: var(--text-muted);
-    line-height: 1.5;
-  }
-
-  /* ====== FOOTER ====== */
-  footer {
-    background: var(--navy);
-    color: rgba(255,255,255,0.5);
-    text-align: center;
-    padding: 24px;
-    font-size: 12.5px;
-  }
-
-  footer span { color: var(--gold); }
-
-  /* ====== INFOBOX ====== */
-  .infobox {
-    background: rgba(27,42,74,0.04);
-    border-left: 3px solid var(--gold);
-    padding: 14px 18px;
-    border-radius: 0 6px 6px 0;
-    margin: 14px 0;
-  }
-
-  .infobox p {
-    font-size: 14px;
-    color: #374151;
-    line-height: 1.8;
-  }
-
-  /* ====== WORK DETAIL BLOCKS ====== */
-  .work-achievement-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
-    gap: 14px;
+    letter-spacing: 0.4px;
     margin-bottom: 20px;
   }
-
-  .achievement-box {
-    background: linear-gradient(135deg, var(--navy) 0%, #1e3055 100%);
-    border-radius: 8px;
-    padding: 16px;
-    text-align: center;
-    color: var(--white);
+  .hero-tags { gap: 6px; padding: 0 2px; }
+  .hero-tag {
+    font-size: 12px;
+    padding: 5px 12px;
+    border-radius: 16px;
   }
 
-  .achievement-num {
-    font-size: 24px;
-    font-weight: 900;
-    color: var(--gold);
-    line-height: 1.1;
-    display: block;
-  }
+  /* ─── CONTAINER & SECTIONS ─── */
+  .container { padding: 20px 20px 48px; }
+  .section-block { margin-bottom: 20px; }
+  .cute-sep { margin: 20px 0; }
 
-  .achievement-label {
-    font-size: 11.5px;
-    color: rgba(255,255,255,0.7);
-    margin-top: 4px;
-    font-weight: 500;
+  /* ─── SECTION HEAD ─── */
+  .section-head {
+    padding: 9px 14px;
+    margin-bottom: 12px;
+    border-radius: 0 6px 0 0;
   }
+  .section-head h2 { font-size: 15px; letter-spacing: 0.3px; }
+  .section-head .sec-en { font-size: 10px; letter-spacing: 0.6px; }
+  .section-head .sec-ico { font-size: 14px; }
 
-  .sub-section-title {
+  /* ─── CARD ─── */
+  .card {
+    padding: 16px 18px;
+    border-radius: 12px;
+    margin-bottom: 12px;
+  }
+  .advantage-text { font-size: 13.5px; line-height: 1.95; }
+
+  /* ─── SKILLS GRID (single col on mobile) ─── */
+  .skills-grid { grid-template-columns: 1fr; gap: 6px; }
+  .skill-cat-head {
     font-size: 13px;
-    font-weight: 700;
-    color: var(--navy);
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
-    margin: 20px 0 10px;
-    display: flex;
-    align-items: center;
-    gap: 8px;
+    padding: 12px 14px;
+    min-height: 44px;
+  }
+  .k-tag {
+    font-size: 12px;
+    padding: 4px 10px;
+    border-radius: 5px;
+  }
+  .skill-tags-inner { gap: 5px; padding: 10px; }
+
+  /* ─── TIMELINE ─── */
+  .timeline { padding-left: 20px; }
+  .timeline-dot { left: -22px; top: 14px; width: 10px; height: 10px; }
+  .timeline-item { margin-bottom: 18px; }
+  .job-header {
+    padding: 13px 16px;
+    border-radius: 0 10px 10px 0;
+  }
+  .job-company { font-size: 14px; }
+  .job-role { font-size: 12.5px; margin-bottom: 9px; line-height: 1.5; }
+  .job-meta { gap: 7px; }
+  .job-period { font-size: 11px; padding: 3px 9px; }
+  .job-loc { font-size: 11px; }
+  .expand-btn {
+    font-size: 11.5px;
+    padding: 5px 13px;
+    min-height: 30px;
+    border-radius: 6px;
   }
 
-  .sub-section-title::after {
-    content: '';
-    flex: 1;
-    height: 1px;
-    background: var(--border);
+  /* ─── ACHIEVEMENT GRID ─── */
+  .achievement-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 6px;
+    margin-bottom: 14px;
+  }
+  .achievement-box { padding: 12px 8px; border-radius: 10px; }
+  .achievement-num { font-size: 18px; }
+  .achievement-label { font-size: 10.5px; margin-top: 3px; }
+
+  /* ─── SUB HEAD & LISTS ─── */
+  .sub-head {
+    font-size: 12.5px;
+    padding: 5px 12px;
+    margin: 14px 0 8px;
+    border-radius: 0 5px 5px 0;
+  }
+  .bullet-list li {
+    font-size: 13px;
+    line-height: 1.9;
+    margin-bottom: 6px;
+  }
+  .infobox {
+    padding: 12px 14px;
+    font-size: 13px;
+    border-radius: 0 10px 10px 0;
+    margin-bottom: 12px;
   }
 
-  /* ====== PRINT ====== */
-  @media print {
-    nav, .btn-download { display: none !important; }
-    body { font-size: 12px; }
-    .hero { padding: 40px 24px; }
-    .section { padding: 30px 24px; }
-    .timeline-content, .accordion-content { display: block !important; }
+  /* ─── PROJECT CARDS ─── */
+  .project-card { border-radius: 14px; margin-bottom: 16px; }
+  .project-header { padding: 14px 16px; }
+  .project-badge {
+    font-size: 10.5px;
+    padding: 3px 10px;
+    margin-bottom: 7px;
   }
+  .project-title { font-size: 16px; line-height: 1.35; }
+  .project-subtitle { font-size: 12px; line-height: 1.5; }
 
-  /* ====== RESPONSIVE ====== */
-  @media (max-width: 768px) {
-    .nav-links { display: none; flex-direction: column; gap: 0; }
-    .nav-links.mobile-open {
-      display: flex;
-      position: absolute;
-      top: 56px;
-      left: 0;
-      right: 0;
-      background: rgba(27,42,74,0.98);
-      padding: 12px 0;
-      border-top: 1px solid rgba(184,150,90,0.2);
-    }
-    .nav-links.mobile-open a {
-      padding: 12px 24px;
-      display: block;
-    }
-    .nav-menu-btn { display: flex; }
-    .hero { padding: 100px 20px 60px; }
-    .timeline { padding-left: 24px; }
-    .timeline-meta { flex-direction: column; gap: 4px; }
-    .timeline-period { margin-left: 0; }
-    .skills-grid { grid-template-columns: 1fr; gap: 0; border-radius: 10px; overflow: hidden; border: 1px solid var(--border); }
-    .skill-category { border-radius: 0; border-top: none; border-bottom: 1px solid var(--border); box-shadow: none; padding: 0; transition: none; }
-    .skill-category:hover { box-shadow: none; transform: none; }
-    .skill-category:last-child { border-bottom: none; }
-    .skill-cat-title { margin-bottom: 0; padding: 14px 18px; border-bottom: none; cursor: pointer; user-select: none; font-size: 12.5px; border-left: 3px solid var(--gold); background: var(--white); }
-    .skill-category.sk-open .skill-cat-title { border-bottom: 1px solid var(--border); background: #F8F7F4; }
-    .skill-cat-chevron { display: block; }
-    .skill-tags { display: none; padding: 12px 18px 14px; gap: 6px; background: var(--white); }
-    .skill-category.sk-open .skill-tags { display: flex; }
-    .skill-tag { font-size: 12px; padding: 3px 10px; }
-    .project-stats { gap: 12px; }
-    .project-body { padding: 0 20px 20px; }
-    .project-card-header { padding: 22px 20px; }
-    .advantage-card { padding: 24px; }
-    :root { --section-gap: 56px; }
+  /* project stats → 3-col grid on mobile */
+  .project-stats {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 5px;
+    padding: 10px 14px;
   }
+  .stat-item {
+    flex: unset;
+    min-width: unset;
+    padding: 9px 4px;
+    border-radius: 8px;
+  }
+  .stat-num { font-size: 15px; }
+  .stat-num span { font-size: 11px; font-weight: 500; }
+  .stat-label { font-size: 10px; margin-top: 2px; }
+
+  .project-body { padding: 6px 14px 14px; }
+
+  /* ─── ACCORDION ─── */
+  .accordion-trigger { padding: 10px 0; gap: 8px; }
+  .accordion-num {
+    width: 20px; height: 20px;
+    font-size: 10px;
+    border-radius: 3px;
+  }
+  .accordion-title { font-size: 12.5px; line-height: 1.4; }
+  .accordion-icon { font-size: 10px; }
+  .accordion-content { padding: 0 0 0 28px; }
+  .accordion-content.open { padding: 0 0 12px 28px; }
+  .accordion-content p { font-size: 12.5px; line-height: 1.9; }
+
+  /* ─── EDUCATION ─── */
+  .edu-grid { grid-template-columns: 1fr; gap: 10px; }
+  .edu-card { padding: 15px 16px; border-radius: 12px; }
+  .edu-school { font-size: 14px; }
+  .edu-major { font-size: 12.5px; margin-bottom: 7px; }
+  .edu-degree { font-size: 10px; margin-bottom: 4px; }
+  .edu-period { font-size: 11px; padding: 2px 8px; margin-bottom: 8px; }
+  .edu-badge { font-size: 10.5px; padding: 2px 8px; }
+
+  /* ─── CERTS ─── */
+  .certs-grid { grid-template-columns: 1fr; gap: 8px; }
+  .cert-item { padding: 13px 15px; border-radius: 12px; gap: 11px; }
+  .cert-ico { font-size: 20px; }
+  .cert-name { font-size: 13px; }
+  .cert-desc { font-size: 11.5px; line-height: 1.55; }
+
+  /* ─── FOOTER ─── */
+  footer { padding: 22px 20px; font-size: 12.5px; line-height: 1.85; }
+  footer .ft-sub { margin-top: 5px; }
+}
+
+/* ══ SMALL PHONES (≤390px) ══ */
+@media (max-width: 390px) {
+  .hero-name { font-size: 28px; letter-spacing: 4px; }
+  .hero-title { font-size: 12.5px; }
+  .hero-tag { font-size: 11.5px; padding: 4px 10px; }
+
+  .container { padding: 18px 16px 44px; }
+  .card { padding: 14px 16px; }
+
+  .section-head { padding: 8px 12px; }
+  .section-head h2 { font-size: 14.5px; }
+
+  .job-header { padding: 12px 14px; }
+  .job-company { font-size: 13.5px; }
+  .expand-btn { font-size: 11px; padding: 4px 11px; }
+
+  .project-header { padding: 12px 14px; }
+  .project-title { font-size: 15px; }
+  /* On very small phones, 2-col stats is cleaner */
+  .project-stats { grid-template-columns: repeat(2, 1fr); gap: 4px; }
+  .stat-num { font-size: 14px; }
+
+  .achievement-num { font-size: 17px; }
+  .achievement-label { font-size: 10px; }
+
+  footer { font-size: 12px; }
+  .nav-logo { font-size: 15px; }
+}
 </style>
 </head>
 <body>
 
-<!-- NAV -->
+<!-- ══ FIXED NAV ══ -->
 <nav>
-  <div class="nav-inner">
-    <a class="nav-brand" href="#hero">刘锦</a>
-    <ul class="nav-links" id="navLinks">
-      <li><a href="#advantage" onclick="closeMenu()">核心优势</a></li>
-      <li><a href="#skills" onclick="closeMenu()">技能</a></li>
-      <li><a href="#experience" onclick="closeMenu()">经历</a></li>
-      <li><a href="#projects" onclick="closeMenu()">标杆项目</a></li>
-      <li><a href="#education" onclick="closeMenu()">教育</a></li>
-      <li><a href="#certs" onclick="closeMenu()">资质</a></li>
-    </ul>
-    <button class="nav-menu-btn" id="menuBtn" onclick="toggleMenu()" aria-label="菜单">
-      <span></span><span></span><span></span>
-    </button>
-  </div>
+  <div class="nav-logo">🐻 刘锦</div>
+  <ul class="nav-links">
+    <li><a href="#advantage">核心优势</a></li>
+    <li><a href="#skills">技能矩阵</a></li>
+    <li><a href="#experience">工作经历</a></li>
+    <li><a href="#projects">标杆项目</a></li>
+    <li><a href="#education">教育经历</a></li>
+    <li><a href="#certs">证书资质</a></li>
+  </ul>
+  <button class="nav-dl" onclick="window.print()">⬇ 下载简历</button>
 </nav>
 
-<!-- HERO -->
-<section class="hero" id="hero">
-  <div class="hero-name">刘 锦</div>
-  <div class="hero-en">AdTech Solutions &amp; Data Intelligence</div>
-  <div class="hero-tags">
-    <span class="hero-tag">ASA 北美精算师</span>
-    <span class="hero-tag">UCL 数据科学硕士</span>
-    <span class="hero-tag">华为绩效三连 A</span>
-    <span class="hero-tag">8年欧洲经历</span>
-    <span class="hero-tag">中英双语</span>
+<!-- ══ HERO ══ -->
+<section id="hero">
+  <canvas id="particle-canvas"></canvas>
+  <div class="hero-inner">
+    <div class="hero-name">刘 锦</div>
+    <div class="hero-title" id="typewriter-target"></div>
+    <div class="hero-tags">
+      <span class="hero-tag">✨ ASA 北美精算师</span>
+      <span class="hero-tag">🎓 UCL 数据科学 Distinction</span>
+      <span class="hero-tag">⭐ 华为绩效三连 A</span>
+      <span class="hero-tag">🌍 8年欧洲经历</span>
+      <span class="hero-tag">💬 中英双语</span>
+    </div>
+
   </div>
-  <div class="hero-contacts">
-    <div class="hero-contact-item">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
-      993027377@qq.com
-    </div>
-    <div class="hero-contact-item">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07 19.5 19.5 0 01-6-6A19.79 19.79 0 012.12 4.18 2 2 0 014.11 2h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L8.09 9.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/></svg>
-      15210765832 / WeChat
-    </div>
-    <div class="hero-contact-item">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>
-      广东深圳 / 马德里
-    </div>
-  </div>
-  <button class="btn-download" onclick="window.print()">
-    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="8 17 12 21 16 17"/><line x1="12" y1="12" x2="12" y2="21"/><path d="M20.88 18.09A5 5 0 0018 9h-1.26A8 8 0 103 16.29"/></svg>
-    下载 PDF
-  </button>
 </section>
 
-<!-- CORE ADVANTAGE -->
-<section class="section advantage-section" id="advantage">
-  <div class="section-inner">
-    <div class="section-title">CORE STRENGTH</div>
-    <div class="section-heading">核心优势</div>
-    <div class="gold-divider"></div>
-    <div class="advantage-card">
-      <p>
+<!-- ══ MAIN ══ -->
+<div class="container">
+
+  <!-- ── 核心优势 ── -->
+  <div class="section-block fade-in" id="advantage">
+    <div class="section-head">
+      <span class="sec-ico">💡</span>
+      <h2>核心优势</h2>
+      <span class="sec-en">core strength</span>
+    </div>
+    <div class="card">
+      <p class="advantage-text">
         <strong>量化思维 × 数据工程 × 商业落地。</strong>北美精算师（ASA）+ UCL数据科学硕士（Distinction，专业前3%）+ 牛津数学硕士，具备扎实的统计建模与量化分析底座；以此为基础，在华为担任欧洲广告大数据分析团队组长，主导了欧洲广告DMP标签体系从0到1、再转型为Go-to-China解决方案组长，端到端负责头部奢侈品与文旅客户的投放策略与商业交付。既具备对数据底层和技术边界的深刻理解，又能够跨职能解决复杂问题，并将技术能力有效转化为客户可感知的商业价值。
       </p>
     </div>
   </div>
-</section>
 
-<!-- SKILLS -->
-<section class="section skills-section" id="skills">
-  <div class="section-inner">
-    <div class="section-title">CAPABILITIES</div>
-    <div class="section-heading">技能矩阵</div>
-    <div class="gold-divider"></div>
-    <div class="skills-grid">
-      <div class="skill-category">
-        <div class="skill-cat-title">数据与建模<svg class="skill-cat-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg></div>
-        <div class="skill-tags">
-          <span class="skill-tag">Python</span>
-          <span class="skill-tag">R</span>
-          <span class="skill-tag">SQL</span>
-          <span class="skill-tag">精算数学</span>
-          <span class="skill-tag">机器学习</span>
-          <span class="skill-tag">深度学习</span>
-          <span class="skill-tag">统计建模</span>
-          <span class="skill-tag">用户画像</span>
-          <span class="skill-tag">RFM 分群</span>
-          <span class="skill-tag">Lookalike 扩展</span>
+  <!-- divider -->
+  <div class="cute-sep">
+    <div class="cute-sep-line" style="background:linear-gradient(to right,transparent,#f0a8c8, #c8a0e0,transparent)"></div>
+    <div class="cute-sep-deco">
+      <span class="cute-heart" style="color:#f878a8;font-size: 16px;">&#x2661;</span>
+      <span class="cute-heart" style="color:#f878a8;font-size: 11px;">&#x2661;</span>
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 26" width="34" height="22">
+        <path d="M20 13 Q15 3 6 3 Q0 7 2 13 Q0 19 6 23 Q15 23 20 13Z" fill="#f8c0d8" stroke="#e890b0" stroke-width="1.3"/>
+        <path d="M20 13 Q25 3 34 3 Q40 7 38 13 Q40 19 34 23 Q25 23 20 13Z" fill="#f8c0d8" stroke="#e890b0" stroke-width="1.3"/>
+        <ellipse cx="20" cy="13" rx="5" ry="5" fill="#f878a8" stroke="#e890b0" stroke-width="1.2"/>
+        <path d="M17 16 Q13 22 11 26" fill="none" stroke="#f8c0d8" stroke-width="1.6" stroke-linecap="round"/>
+        <path d="M23 16 Q27 22 29 26" fill="none" stroke="#f8c0d8" stroke-width="1.6" stroke-linecap="round"/>
+        <path d="M4 8 Q8 5 12 7" fill="none" stroke="#fff" stroke-width="0.9" opacity="0.55"/>
+        <path d="M36 8 Q32 5 28 7" fill="none" stroke="#fff" stroke-width="0.9" opacity="0.55"/>
+      </svg>
+      <span class="cute-heart" style="color:#f878a8;font-size: 11px;">&#x2661;</span>
+      <span class="cute-heart" style="color:#f878a8;font-size: 16px;">&#x2661;</span>
+    </div>
+    <div class="cute-sep-line" style="background:linear-gradient(to right,transparent,#f0a8c8, #c8a0e0,transparent)"></div>
+  </div>
+
+  <!-- ── 技能矩阵 ── -->
+  <div class="section-block fade-in" id="skills">
+    <div class="section-head">
+      <span class="sec-ico">🛠️</span>
+      <h2>技能矩阵</h2>
+      <span class="sec-en">capabilities</span>
+    </div>
+    <div class="card" style="padding:14px;">
+      <div class="skills-grid">
+        <div class="skill-cat-box sk-open">
+          <div class="skill-cat-head" onclick="toggleSkillCat(this)">
+            📐 数据与建模 <span class="scat-arrow">▾</span>
+          </div>
+          <div class="skill-tags-inner">
+            <span class="k-tag">Python</span><span class="k-tag">R</span>
+            <span class="k-tag">SQL</span><span class="k-tag">精算数学</span>
+            <span class="k-tag">机器学习</span><span class="k-tag">深度学习</span>
+            <span class="k-tag">统计建模</span><span class="k-tag">用户画像</span>
+            <span class="k-tag">RFM 分群</span><span class="k-tag">Lookalike 扩展</span>
+          </div>
         </div>
-      </div>
-      <div class="skill-category">
-        <div class="skill-cat-title">数据工程与 BI<svg class="skill-cat-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg></div>
-        <div class="skill-tags">
-          <span class="skill-tag">数据接入 / ETL</span>
-          <span class="skill-tag">DMP 标签体系建设</span>
-          <span class="skill-tag">OAID 全链路归因</span>
-          <span class="skill-tag">FineBI 业务监测</span>
-          <span class="skill-tag">经营分析与决策提效</span>
-          <span class="skill-tag">数据产品化输出</span>
+        <div class="skill-cat-box sk-open">
+          <div class="skill-cat-head" onclick="toggleSkillCat(this)">
+            🗄️ 数据工程与 BI <span class="scat-arrow">▾</span>
+          </div>
+          <div class="skill-tags-inner">
+            <span class="k-tag">数据接入 / ETL</span>
+            <span class="k-tag">DMP 标签体系建设</span>
+            <span class="k-tag">OAID 全链路归因</span>
+            <span class="k-tag">FineBI 业务监测</span>
+            <span class="k-tag">经营分析与决策提效</span>
+            <span class="k-tag">数据产品化输出</span>
+          </div>
         </div>
-      </div>
-      <div class="skill-category">
-        <div class="skill-cat-title">广告与增长<svg class="skill-cat-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg></div>
-        <div class="skill-tags">
-          <span class="skill-tag">投放监测</span>
-          <span class="skill-tag">转化评估</span>
-          <span class="skill-tag">CTR / ROI 优化</span>
-          <span class="skill-tag">oCPC 策略</span>
-          <span class="skill-tag">竞价优化</span>
-          <span class="skill-tag">序列化人群运营</span>
-          <span class="skill-tag">第三方监测对接</span>
+        <div class="skill-cat-box sk-open">
+          <div class="skill-cat-head" onclick="toggleSkillCat(this)">
+            📈 广告与增长 <span class="scat-arrow">▾</span>
+          </div>
+          <div class="skill-tags-inner">
+            <span class="k-tag">投放监测</span><span class="k-tag">转化评估</span>
+            <span class="k-tag">CTR / ROI 优化</span><span class="k-tag">oCPC 策略</span>
+            <span class="k-tag">竞价优化</span>
+            <span class="k-tag">序列化人群运营</span>
+            <span class="k-tag">第三方监测对接</span>
+          </div>
         </div>
-      </div>
-      <div class="skill-category">
-        <div class="skill-cat-title">AI 生产力<svg class="skill-cat-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg></div>
-        <div class="skill-tags">
-          <span class="skill-tag">AI 工具深度应用</span>
-          <span class="skill-tag">Claude Code 使用经验</span>
-          <span class="skill-tag">AI Agent 基础认知</span>
-          <span class="skill-tag">AI 数据分析项目实践</span>
-          <span class="skill-tag">AI 工作流自动化</span>
-          <span class="skill-tag">AI 辅助内容生产</span>
+        <div class="skill-cat-box sk-open">
+          <div class="skill-cat-head" onclick="toggleSkillCat(this)">
+            🤖 AI 生产力 <span class="scat-arrow">▾</span>
+          </div>
+          <div class="skill-tags-inner">
+            <span class="k-tag">AI 工具深度应用</span>
+            <span class="k-tag">Claude Code 使用经验</span>
+            <span class="k-tag">AI Agent 基础认知</span>
+            <span class="k-tag">AI 数据分析项目实践</span>
+            <span class="k-tag">AI 工作流自动化</span>
+            <span class="k-tag">AI 辅助内容生产</span>
+          </div>
         </div>
-      </div>
-      <div class="skill-category">
-        <div class="skill-cat-title">沟通与管理<svg class="skill-cat-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg></div>
-        <div class="skill-tags">
-          <span class="skill-tag">需求分析与项目管理</span>
-          <span class="skill-tag">方案策划与路演</span>
-          <span class="skill-tag">项目全流程交付</span>
-          <span class="skill-tag">4A 及 KA 客户管理</span>
-          <span class="skill-tag">汇报材料策划与设计</span>
-          <span class="skill-tag">GDPR 合规协同</span>
-          <span class="skill-tag">中英双语沟通</span>
+        <div class="skill-cat-box sk-open">
+          <div class="skill-cat-head" onclick="toggleSkillCat(this)">
+            🤝 沟通与管理 <span class="scat-arrow">▾</span>
+          </div>
+          <div class="skill-tags-inner">
+            <span class="k-tag">需求分析与项目管理</span>
+            <span class="k-tag">方案策划与路演</span>
+            <span class="k-tag">项目全流程交付</span>
+            <span class="k-tag">4A 及 KA 客户管理</span>
+            <span class="k-tag">汇报材料策划与设计</span>
+            <span class="k-tag">GDPR 合规协同</span>
+            <span class="k-tag">中英双语沟通</span>
+          </div>
         </div>
       </div>
     </div>
   </div>
-</section>
 
-<!-- EXPERIENCE -->
-<section class="section experience-section" id="experience">
-  <div class="section-inner">
-    <div class="section-title">CAREER PATH</div>
-    <div class="section-heading">工作经历</div>
-    <div class="gold-divider"></div>
-    <div class="timeline">
+  <!-- divider -->
+  <div class="cute-sep">
+    <div class="cute-sep-line" style="background:linear-gradient(to right,transparent,#c8a0e0, #f0a8c8,transparent)"></div>
+    <div class="cute-sep-deco">
+      <span class="cute-heart" style="color:#c8a0e0;font-size: 16px;">&#x2661;</span>
+      <span class="cute-heart" style="color:#c8a0e0;font-size: 11px;">&#x2661;</span>
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 26" width="34" height="22">
+        <path d="M20 13 Q15 3 6 3 Q0 7 2 13 Q0 19 6 23 Q15 23 20 13Z" fill="#d8c0f0" stroke="#b898d8" stroke-width="1.3"/>
+        <path d="M20 13 Q25 3 34 3 Q40 7 38 13 Q40 19 34 23 Q25 23 20 13Z" fill="#d8c0f0" stroke="#b898d8" stroke-width="1.3"/>
+        <ellipse cx="20" cy="13" rx="5" ry="5" fill="#9860c8" stroke="#b898d8" stroke-width="1.2"/>
+        <path d="M17 16 Q13 22 11 26" fill="none" stroke="#d8c0f0" stroke-width="1.6" stroke-linecap="round"/>
+        <path d="M23 16 Q27 22 29 26" fill="none" stroke="#d8c0f0" stroke-width="1.6" stroke-linecap="round"/>
+        <path d="M4 8 Q8 5 12 7" fill="none" stroke="#fff" stroke-width="0.9" opacity="0.55"/>
+        <path d="M36 8 Q32 5 28 7" fill="none" stroke="#fff" stroke-width="0.9" opacity="0.55"/>
+      </svg>
+      <span class="cute-heart" style="color:#c8a0e0;font-size: 11px;">&#x2661;</span>
+      <span class="cute-heart" style="color:#c8a0e0;font-size: 16px;">&#x2661;</span>
+    </div>
+    <div class="cute-sep-line" style="background:linear-gradient(to right,transparent,#c8a0e0, #f0a8c8,transparent)"></div>
+  </div>
 
-      <!-- Job 1 -->
-      <div class="timeline-item">
-        <div class="timeline-dot"></div>
-        <div class="timeline-header" onclick="toggleExp('exp1')">
-          <div class="timeline-meta">
-            <span class="timeline-company">华为技术有限公司</span>
-            <span class="timeline-role">品牌广告 Go-to-China 解决方案组长（欧洲区）</span>
-            <span class="timeline-period">2024.01 — 至今</span>
-          </div>
-          <div class="timeline-location">📍 马德里，西班牙</div>
-          <button class="expand-btn" id="exp1-btn">展开详情 <span class="chevron">▾</span></button>
-        </div>
-        <div class="timeline-content" id="exp1">
-          <div class="work-achievement-grid">
-            <div class="achievement-box">
-              <span class="achievement-num">$2.23M</span>
-              <div class="achievement-label">年度净收入</div>
-            </div>
-            <div class="achievement-box">
-              <span class="achievement-num">203%</span>
-              <div class="achievement-label">全年目标完成率</div>
-            </div>
-            <div class="achievement-box">
-              <span class="achievement-num">15+</span>
-              <div class="achievement-label">重点 KA 客户</div>
-            </div>
-            <div class="achievement-box">
-              <span class="achievement-num">100%</span>
-              <div class="achievement-label">客户满意度</div>
+  <!-- ── 工作经历 ── -->
+  <div class="section-block fade-in" id="experience">
+    <div class="section-head">
+      <span class="sec-ico">💼</span>
+      <h2>工作经历</h2>
+      <span class="sec-en">career path</span>
+    </div>
+    <div class="card">
+      <div class="timeline">
+
+        <!-- Job 1 -->
+        <div class="timeline-item">
+          <div class="timeline-dot"></div>
+          <div class="job-header" onclick="toggleExp('exp1')">
+            <div class="job-company">🏢 华为技术有限公司</div>
+            <div class="job-role">品牌广告 Go-to-China 解决方案组长（欧洲区）</div>
+            <div class="job-meta">
+              <span class="job-period">2024.01 — 至今</span>
+              <span class="job-loc">📍 马德里，西班牙</span>
+              <button class="expand-btn" id="exp1-btn">展开 ▾</button>
             </div>
           </div>
-          <div class="sub-section-title">商业达成</div>
-          <ul class="bullet-list">
-            <li>带领 3 人初创团队实现年度净收入 <strong>2.23M 美元</strong>，以 203% 完成率超额达成全年目标</li>
-            <li>累计交付 15 个重点客户、26 次投放项目，覆盖头部奢侈品（杰尼亚 ZEGNA、PRADA、CANALI、LORO PIANA）及多国文旅（马德里旅游局、加泰罗尼亚旅游局、土耳其旅游局、意大利铁路局、KLM 荷航、土耳其航空、汉莎航空等），客户满意度 100%，复投率 <strong>70%+</strong></li>
-            <li>支撑欧洲区 100+ 项目拓展，主导 <strong>100+ 份 Media Plan 设计</strong>；推动 15+ 次特商及激励申请流程，形成<strong>全球首个欧洲入海标准流程</strong></li>
-          </ul>
-          <div class="sub-section-title">方案与效率体系</div>
-          <ul class="bullet-list">
-            <li>开发 <strong>Media Plan 自动化计算器</strong>（输入金额自动输出 offer，效率提升 100%）</li>
-            <li>搭建项目交付全景图 Checklist（合约/竞价双版本，22 节点全流程）</li>
-            <li>输出 15+ 套标准化工具（拓展提案模板/周报模板/结案报告模板/素材审核规则等）</li>
-            <li>沉淀奢侈品 & 文旅行业端到端 SOP，将大客户经验转化为可复制范式</li>
-            <li>协同大数据团队输出 <strong>10+ 份奢侈品行业 PBI 报告</strong>，应用于头部客户提案</li>
-          </ul>
+          <div class="timeline-content" id="exp1">
+            <div class="achievement-grid">
+              <div class="achievement-box">
+                <span class="achievement-num">$2.23M</span>
+                <div class="achievement-label">年度净收入</div>
+              </div>
+              <div class="achievement-box">
+                <span class="achievement-num">203%</span>
+                <div class="achievement-label">全年目标完成率</div>
+              </div>
+              <div class="achievement-box">
+                <span class="achievement-num">15+</span>
+                <div class="achievement-label">重点 KA 客户</div>
+              </div>
+              <div class="achievement-box">
+                <span class="achievement-num">100%</span>
+                <div class="achievement-label">客户满意度</div>
+              </div>
+            </div>
+            <div class="sub-head">✦ 商业达成</div>
+            <ul class="bullet-list">
+              <li>带领 3 人初创团队实现年度净收入 <strong>2.23M 美元</strong>，以 203% 完成率超额达成全年目标</li>
+              <li>累计交付 15 个重点客户、26 次投放项目，覆盖头部奢侈品（杰尼亚 ZEGNA、PRADA、CANALI、LORO PIANA）及多国文旅（马德里旅游局、加泰罗尼亚旅游局、土耳其旅游局、意大利铁路局、KLM 荷航、土耳其航空、汉莎航空等），客户满意度 100%，复投率 <strong>70%+</strong></li>
+              <li>支撑欧洲区 100+ 项目拓展，主导 <strong>100+ 份 Media Plan 设计</strong>；推动 15+ 次特商及激励申请流程，形成<strong>全球首个欧洲入海标准流程</strong></li>
+              <li>负责华为 Petal Ads 欧洲代理商合作政策设计，围绕 L1 服务商拓展搭建返点结构、合作机制及政策建议；在确保合规的前提下，统筹渠道激励、业务拓展与风险控制，输出首轮合作方案及推荐路径，推动形成"L2 自主拓客、L1 负责交付落地"的合作模式，支持欧洲代理生态扩展，降低华为直接拓展压力，并带动代理侧实现超 <strong>1M</strong> 收入</li>
+            </ul>
+            <div class="sub-head">✦ 方案与效率体系</div>
+            <ul class="bullet-list">
+              <li>开发 <strong>Media Plan 自动化计算器</strong>（输入金额自动输出 offer，效率提升 100%）</li>
+              <li>搭建项目交付全景图 Checklist（合约/竞价双版本，22 节点全流程）</li>
+              <li>输出 15+ 套标准化工具（拓展提案模板/周报模板/结案报告模板/素材审核规则等）</li>
+              <li>沉淀奢侈品 &amp; 文旅行业端到端 SOP，将大客户经验转化为可复制范式</li>
+              <li>协同大数据团队输出 <strong>10+ 份奢侈品行业 PBI 报告</strong>，应用于头部客户提案</li>
+            </ul>
+          </div>
         </div>
+
+        <!-- Job 2 -->
+        <div class="timeline-item">
+          <div class="timeline-dot"></div>
+          <div class="job-header" onclick="toggleExp('exp2')">
+            <div class="job-company">🏢 华为技术有限公司</div>
+            <div class="job-role">大数据工程师 / 欧洲广告业务 BA Leader（分析团队组长）</div>
+            <div class="job-meta">
+              <span class="job-period">2020.09 — 2024.01</span>
+              <span class="job-loc">📍 北京 · 都柏林</span>
+              <button class="expand-btn" id="exp2-btn">展开 ▾</button>
+            </div>
+          </div>
+          <div class="timeline-content" id="exp2">
+            <div class="infobox">
+              担任欧洲广告大数据分析团队组长，主导欧洲终端云服务广告运营数据接入、标签开发、模型构建与指标体系设计，累计处理 <strong>500+ 数据需求</strong>，牵头 <strong>10+ 数据专项</strong>，严格遵循 GDPR 隐私合规流程。
+            </div>
+            <div class="sub-head">✦ 核心专项成果</div>
+            <ul class="bullet-list">
+              <li>主导 600+ 广告标签出海任务，梳理 22 个融合标签，推进 GDPR 隐私审批 51 个</li>
+              <li>从 0 搭建广告标签准确性报表（覆盖标签覆盖率/准确率/时效性三维度）</li>
+              <li>优化 10 个高频使用标签：<strong>投放转化率 +60% / 运营投放成本 -30% / CTR +60%</strong></li>
+              <li>构建私有人群包 11 个，CTR 从 1.61% 提升至 4.07%（<strong>提升 153%</strong>）</li>
+              <li>基于用户画像与 RFM 模型，构建分行业/分国家种子人群包，通过 Lookalike 扩展</li>
+              <li>主导 Base Service 降本专项：年度任务量下降 <strong>50%+</strong>，大数据集群资源大幅缩减</li>
+              <li>完成 100% FineReport 报表日落与迁移，释放 4 套 GaussDB 计算资源</li>
+            </ul>
+          </div>
+        </div>
+
       </div>
-
-      <!-- Job 2 -->
-      <div class="timeline-item">
-        <div class="timeline-dot"></div>
-        <div class="timeline-header" onclick="toggleExp('exp2')">
-          <div class="timeline-meta">
-            <span class="timeline-company">华为技术有限公司</span>
-            <span class="timeline-role">大数据工程师 / 欧洲广告业务 BA Leader（分析团队组长）</span>
-            <span class="timeline-period">2020.09 — 2024.01</span>
-          </div>
-          <div class="timeline-location">📍 北京 · 都柏林</div>
-          <button class="expand-btn" id="exp2-btn">展开详情 <span class="chevron">▾</span></button>
-        </div>
-        <div class="timeline-content" id="exp2">
-          <div class="infobox">
-            <p>担任欧洲广告大数据分析团队组长，主导欧洲终端云服务广告运营数据接入、标签开发、模型构建与指标体系设计，累计处理 <strong>500+ 数据需求</strong>，牵头 <strong>10+ 数据专项</strong>，严格遵循 GDPR 隐私合规流程。</p>
-          </div>
-          <div class="sub-section-title">核心专项成果</div>
-          <ul class="bullet-list">
-            <li>主导 600+ 广告标签出海任务，梳理 22 个融合标签，推进 GDPR 隐私审批 51 个</li>
-            <li>从 0 搭建广告标签准确性报表（覆盖标签覆盖率/准确率/时效性三维度）</li>
-            <li>优化 10 个高频使用标签：<strong>投放转化率 +60% / 运营投放成本 -30% / CTR +60%</strong></li>
-            <li>构建私有人群包 11 个，CTR 从 1.61% 提升至 4.07%（<strong>提升 153%</strong>）</li>
-            <li>基于用户画像与 RFM 模型，构建分行业/分国家种子人群包，通过 Lookalike 扩展</li>
-            <li>主导 Base Service 降本专项：年度任务量下降 <strong>50%+</strong>，大数据集群资源大幅缩减</li>
-            <li>完成 100% FineReport 报表日落与迁移，释放 4 套 GaussDB 计算资源</li>
-          </ul>
-        </div>
-      </div>
-
     </div>
   </div>
-</section>
 
-<!-- FLAGSHIP PROJECTS -->
-<section class="section projects-section" id="projects">
-  <div class="section-inner">
-    <div class="section-title">FLAGSHIP PROJECTS</div>
-    <div class="section-heading">标杆项目</div>
-    <div class="gold-divider"></div>
+  <!-- divider -->
+  <div class="cute-sep">
+    <div class="cute-sep-line" style="background:linear-gradient(to right,transparent,#f0a8c8, #f8d0e8,transparent)"></div>
+    <div class="cute-sep-deco">
+      <span class="cute-heart" style="color:#f878a8;font-size: 16px;">&#x2661;</span>
+      <span class="cute-heart" style="color:#f878a8;font-size: 11px;">&#x2661;</span>
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 26" width="34" height="22">
+        <path d="M20 13 Q15 3 6 3 Q0 7 2 13 Q0 19 6 23 Q15 23 20 13Z" fill="#f8b8cc" stroke="#e07898" stroke-width="1.3"/>
+        <path d="M20 13 Q25 3 34 3 Q40 7 38 13 Q40 19 34 23 Q25 23 20 13Z" fill="#f8b8cc" stroke="#e07898" stroke-width="1.3"/>
+        <ellipse cx="20" cy="13" rx="5" ry="5" fill="#e85890" stroke="#e07898" stroke-width="1.2"/>
+        <path d="M17 16 Q13 22 11 26" fill="none" stroke="#f8b8cc" stroke-width="1.6" stroke-linecap="round"/>
+        <path d="M23 16 Q27 22 29 26" fill="none" stroke="#f8b8cc" stroke-width="1.6" stroke-linecap="round"/>
+        <path d="M4 8 Q8 5 12 7" fill="none" stroke="#fff" stroke-width="0.9" opacity="0.55"/>
+        <path d="M36 8 Q32 5 28 7" fill="none" stroke="#fff" stroke-width="0.9" opacity="0.55"/>
+      </svg>
+      <span class="cute-heart" style="color:#f878a8;font-size: 11px;">&#x2661;</span>
+      <span class="cute-heart" style="color:#f878a8;font-size: 16px;">&#x2661;</span>
+    </div>
+    <div class="cute-sep-line" style="background:linear-gradient(to right,transparent,#f0a8c8, #f8d0e8,transparent)"></div>
+  </div>
 
-    <!-- Project 1: ZEGNA -->
+  <!-- ── 标杆项目 ── -->
+  <div class="section-block fade-in" id="projects">
+    <div class="section-head">
+      <span class="sec-ico">🌟</span>
+      <h2>标杆项目</h2>
+      <span class="sec-en">flagship projects</span>
+    </div>
+
+    <!-- ZEGNA -->
     <div class="project-card">
-      <div class="project-card-header">
-        <div class="project-badge">奢侈品 · Petal Ads</div>
+      <div class="project-header">
+        <div class="project-badge">✨ 奢侈品 · Petal Ads</div>
         <div class="project-title">杰尼亚（ZEGNA）× Petal Ads 2024–2026</div>
         <div class="project-subtitle">华为欧洲最重要奢侈品 KA 客户 · 4A 代理：阳狮 Zenith · 精准触达塔尖四大人群</div>
       </div>
       <div class="project-stats">
-        <div class="stat-item">
-          <div class="stat-number">3.32<span>亿+</span></div>
-          <div class="stat-label">累计曝光量</div>
-        </div>
-        <div class="stat-item">
-          <div class="stat-number"><span>avg </span>5.05<span>%</span></div>
-          <div class="stat-label">平均 CTR</div>
-        </div>
-        <div class="stat-item">
-          <div class="stat-number">161–<span>219</span><span>%</span></div>
-          <div class="stat-label">KPI 完成率</div>
-        </div>
-        <div class="stat-item">
-          <div class="stat-number">€<span>1M</span><span>+</span></div>
-          <div class="stat-label">总投放预算（6 轮）</div>
-        </div>
-        <div class="stat-item">
-          <div class="stat-number">€<span>800K</span></div>
-          <div class="stat-label">2026 续约规模</div>
-        </div>
+        <div class="stat-item"><div class="stat-num">3.32<span>亿+</span></div><div class="stat-label">累计曝光量</div></div>
+        <div class="stat-item"><div class="stat-num">5.05<span>%</span></div><div class="stat-label">平均 CTR</div></div>
+        <div class="stat-item"><div class="stat-num">219<span>%</span></div><div class="stat-label">KPI 完成率</div></div>
+        <div class="stat-item"><div class="stat-num">€<span>1M+</span></div><div class="stat-label">总投放预算</div></div>
+        <div class="stat-item"><div class="stat-num">€<span>800K</span></div><div class="stat-label">2026 续约规模</div></div>
       </div>
       <div class="project-body">
         <div class="accordion-item">
-          <button class="accordion-trigger" onclick="toggleAccordion('z1')">
-            <div class="accordion-trigger-left">
+          <button class="accordion-trigger" onclick="toggleAcc('z1')">
+            <div class="accordion-left">
               <div class="accordion-num">①</div>
-              <div class="accordion-title">小程序加载速度测试（跳出率根因定位）</div>
+              <div class="accordion-title">跳出率问题根因定位（小程序加载速度测试）</div>
             </div>
-            <svg class="accordion-icon" id="z1-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg>
+            <span class="accordion-icon" id="z1-icon">▾</span>
           </button>
           <div class="accordion-content" id="z1">
-            <p>针对杰尼亚微信小程序跳出率被阳狮 Zenith 质疑、进而影响复投决策的问题，我系统推进链路排查、归因分析与人群优化：联动运维排查广告跳转链路，结合数据分析识别并剔除高敏感人群，基于高跳出画像开展 TGI 分析，并同步进行落地页 A/B Test。</p>
-            <p>在常规优化提升有限的情况下，进一步主动设计技术测试方案，覆盖 <strong>3 款设备 × 2 个媒体、共 6 组场景，每组测试 15 次</strong>，精确拆解 T1→T2→T3→T4 四个关键节点。最终确认瓶颈<strong>不在广告跳转阶段</strong>（T2-T1 仅 0.67~1.19s），而在<strong>小程序内部渲染阶段</strong>（T4-T3 高达 4.62~7.18s）；同时通过对比爱马仕、海瑞温斯顿小程序，验证杰尼亚加载效率明显偏弱（5.28s vs 8.63s）。据此输出完整技术诊断报告，并提出<strong class="highlight">跳转京东缩短链路 + 小程序加载页优化</strong>两项落地方案。</p>
+            <p>针对杰尼亚微信小程序跳出率被阳狮 Zenith 质疑、进而影响复投决策的问题，系统推进链路排查、归因分析与人群优化：联动运维排查广告跳转链路，结合数据分析识别并剔除高敏感人群，基于高跳出画像开展 TGI 分析，并同步进行落地页 A/B Test。</p>
+            <p>进一步主动设计技术测试方案，覆盖 <strong>3 款设备 × 2 个媒体、共 6 组场景，每组测试 15 次</strong>，精确拆解 T1→T2→T3→T4 四个关键节点。最终确认瓶颈<strong>不在广告跳转阶段</strong>（T2-T1 仅 0.67~1.19s），而在<strong>小程序内部渲染阶段</strong>（T4-T3 高达 4.62~7.18s）；同时通过对比爱马仕、海瑞温斯顿小程序，验证杰尼亚加载效率明显偏弱（5.28s vs 8.63s）。据此输出完整技术诊断报告，提出<strong class="highlight">跳转京东缩短链路 + 小程序加载页优化</strong>两项落地方案。</p>
           </div>
         </div>
         <div class="accordion-item">
-          <button class="accordion-trigger" onclick="toggleAccordion('z2')">
-            <div class="accordion-trigger-left">
+          <button class="accordion-trigger" onclick="toggleAcc('z2')">
+            <div class="accordion-left">
               <div class="accordion-num">②</div>
               <div class="accordion-title">转化效果证明（OAID 全链路漏斗 + 归因体系升级）</div>
             </div>
-            <svg class="accordion-icon" id="z2-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg>
+            <span class="accordion-icon" id="z2-icon">▾</span>
           </button>
           <div class="accordion-content" id="z2">
             <p>基于 OAID 搭建全链路转化漏斗：11 月共有 <strong>98,387</strong> 名华为用户访问杰尼亚电商页面，其中 <strong>4,729</strong> 人曾被华为广告曝光、<strong>422</strong> 人点击广告；通过 OAID 跨平台 ID 匹配，最终关联出 <strong>54 笔成交</strong>，估算 GMV 约 <strong class="highlight">¥50 万</strong>（AOV ¥10,000）。</p>
-            <p>在此基础上，进一步推动 Sensors Data 归因升级方案，主动与神策团队对接，申请专项预算并完成 license 采购，推动归因体系从第一阶段的 <strong>UTM 加参归因</strong>升级至 <strong>ID 级跨会话归因</strong>，显著提升转化链路的可追踪性与归因可信度。通过这套方法，将"华为广告是否真正带来业务增量"从抽象判断，转化为可量化、可验证、可持续优化的商业结论。</p>
+            <p>进一步推动 Sensors Data 归因升级方案，主动与神策团队对接，申请专项预算并完成 license 采购，推动归因体系从第一阶段的 <strong>UTM 加参归因</strong>升级至 <strong>ID 级跨会话归因</strong>，显著提升转化链路的可追踪性与归因可信度。</p>
           </div>
         </div>
         <div class="accordion-item">
-          <button class="accordion-trigger" onclick="toggleAccordion('z3')">
-            <div class="accordion-trigger-left">
+          <button class="accordion-trigger" onclick="toggleAcc('z3')">
+            <div class="accordion-left">
               <div class="accordion-num">③</div>
               <div class="accordion-title">CTR 优化提升至 5.5%：28 → 8 任务级 A/B Test 全量收敛</div>
             </div>
-            <svg class="accordion-icon" id="z3-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg>
+            <span class="accordion-icon" id="z3-icon">▾</span>
           </button>
           <div class="accordion-content" id="z3">
             <p><strong>A/B Test 复盘与优化——六维度系统收敛至最优 8 个任务：</strong></p>
-            <ul class="bullet-list" style="margin-top:8px">
+            <ul class="bullet-list" style="margin-top:8px;">
               <li><strong>人群：</strong>筛选核心人群、放量人群及低效组合，沉淀"高意向 + 高价值 + 高互动"人群包</li>
               <li><strong>素材：</strong>通过单变量测试找出高 CTR 素材，沉淀素材池并集中投放</li>
               <li><strong>城市：</strong>以一线及新一线为主，结合政策与流量表现持续做城市剔除</li>
@@ -1223,163 +1487,132 @@
           </div>
         </div>
         <div class="accordion-item">
-          <button class="accordion-trigger" onclick="toggleAccordion('z4')">
-            <div class="accordion-trigger-left">
+          <button class="accordion-trigger" onclick="toggleAcc('z4')">
+            <div class="accordion-left">
               <div class="accordion-num">④</div>
               <div class="accordion-title">数据回传方案体系（5 条路径完整梳理）</div>
             </div>
-            <svg class="accordion-icon" id="z4-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg>
+            <span class="accordion-icon" id="z4-icon">▾</span>
           </button>
           <div class="accordion-content" id="z4">
             <p>系统梳理 <strong>5 条后端数据回传路径</strong>：</p>
-            <ul class="bullet-list" style="margin-top:8px">
+            <ul class="bullet-list" style="margin-top:8px;">
               <li>华为监测代码回传</li>
               <li>秒针三方监测</li>
               <li>神策广告分析产品接入</li>
               <li>天猫 CID</li>
               <li>京东 CID 转链</li>
             </ul>
-            <p style="margin-top:10px">每条路径标注技术可行性、成本、周期、限制条件，形成可直接复用的方案库。</p>
+            <p style="margin-top:8px;">每条路径标注技术可行性、成本、周期、限制条件，形成可直接复用的方案库。</p>
           </div>
         </div>
         <div class="accordion-item">
-          <button class="accordion-trigger" onclick="toggleAccordion('z5')">
-            <div class="accordion-trigger-left">
+          <button class="accordion-trigger" onclick="toggleAcc('z5')">
+            <div class="accordion-left">
               <div class="accordion-num">⑤</div>
               <div class="accordion-title">序列化人群优化（联合数据科学团队）</div>
             </div>
-            <svg class="accordion-icon" id="z5-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg>
+            <span class="accordion-icon" id="z5-icon">▾</span>
           </button>
           <div class="accordion-content" id="z5">
             <p>联合数据科学团队重构投放人群，序列化人群 <strong>271 万</strong>。</p>
-            <p>与原投放人群相比：<br>
-            CTCVR（小程序付费）提升 <strong class="highlight">10.9 倍</strong><br>
-            CTCVR（小程序付费 + 电商 push）提升 <strong class="highlight">24.5 倍</strong></p>
+            <p>与原投放人群相比：CTCVR（小程序付费）提升 <strong class="highlight">10.9 倍</strong>；CTCVR（小程序付费 + 电商 push）提升 <strong class="highlight">24.5 倍</strong></p>
           </div>
         </div>
         <div class="accordion-item">
-          <button class="accordion-trigger" onclick="toggleAccordion('z6')">
-            <div class="accordion-trigger-left">
+          <button class="accordion-trigger" onclick="toggleAcc('z6')">
+            <div class="accordion-left">
               <div class="accordion-num">⑥</div>
               <div class="accordion-title">客户关系三板斧：展会 + 走进华为 + 高层会谈</div>
             </div>
-            <svg class="accordion-icon" id="z6-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg>
+            <span class="accordion-icon" id="z6-icon">▾</span>
           </button>
           <div class="accordion-content" id="z6">
             <p>主导连续两年 HDC、巴展等重要展会客户接待及高层会议组织，累计推动 <strong>5 场线下 Workshop</strong>，持续深化客户关系经营与高层互动。</p>
-            <p>2026 年，在线下向杰尼亚及阳狮 Zenith 系统呈现全年媒介策略，围绕 <strong>8 个核心营销节点</strong>（如 CNY、时装周等）完成预算拆分，并配套赠送 ROI 保障 ≥5%、BLS 品牌提升研究及归因升级 license 费用。同时，基于 PBI 数据量化明星效应，验证陈伟霆活动相较 FW 基准实现小程序打开效率提升 <strong class="highlight">34%</strong>，明星相关搜索指数峰值接近翻倍，有效增强客户对全年合作方案的认可与续约信心。</p>
+            <p>2026 年，在线下向杰尼亚及阳狮 Zenith 系统呈现全年媒介策略，围绕 <strong>8 个核心营销节点</strong>（如 CNY、时装周等）完成预算拆分，并配套赠送 ROI 保障 ≥5%、BLS 品牌提升研究及归因升级 license 费用。基于 PBI 数据量化明星效应，验证陈伟霆活动相较 FW 基准实现小程序打开效率提升 <strong class="highlight">34%</strong>，明星相关搜索指数峰值接近翻倍。</p>
           </div>
         </div>
         <div class="accordion-item">
-          <button class="accordion-trigger" onclick="toggleAccordion('z7')">
-            <div class="accordion-trigger-left">
+          <button class="accordion-trigger" onclick="toggleAcc('z7')">
+            <div class="accordion-left">
               <div class="accordion-num">⑦</div>
               <div class="accordion-title">客户风险管理（代理切换 / 资源争取 / 口径沉淀）</div>
             </div>
-            <svg class="accordion-icon" id="z7-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg>
+            <span class="accordion-icon" id="z7-icon">▾</span>
           </button>
           <div class="accordion-content" id="z7">
             <ul class="bullet-list">
-              <li>在 <strong>WPP 向阳狮代理切换</strong>的高压阶段，新代理对数据口径与效果解释提出更高要求，累计应对 <strong>10+ 项核心质询</strong>，均完成系统化回复并沉淀为标准化口径文档，同时持续维护 4A 代理关系，保障合作平稳过渡</li>
-              <li>为提升广告投放效果，主动推动客户测试更优质版位与高价值机型资源，牵头申请 <strong>100 万行业激励金</strong>，并协调多家媒体争取测试流量，为后续效果优化与资源升级提供支持</li>
+              <li>在 <strong>WPP 向阳狮代理切换</strong>的高压阶段，累计应对 <strong>10+ 项核心质询</strong>，均完成系统化回复并沉淀为标准化口径文档，持续维护 4A 代理关系</li>
+              <li>主动推动客户测试更优质版位与高价值机型资源，牵头申请 <strong>100 万行业激励金</strong>，并协调多家媒体争取测试流量</li>
             </ul>
           </div>
         </div>
       </div>
     </div>
 
-    <!-- Project 2: DMP 0→1 -->
+    <!-- DMP 0→1 -->
     <div class="project-card">
-      <div class="project-card-header">
-        <div class="project-badge">大数据工程 · GDPR 合规</div>
+      <div class="project-header">
+        <div class="project-badge">🗄️ 大数据工程 · GDPR 合规</div>
         <div class="project-title">欧洲广告标签体系 0 → 1</div>
         <div class="project-subtitle">欧洲广告数据能力从无到有的完整工程建设路径 · 严格 GDPR 隐私合规</div>
       </div>
       <div class="project-stats">
-        <div class="stat-item">
-          <div class="stat-number"><span>+</span>60<span>%</span></div>
-          <div class="stat-label">投放转化率提升</div>
-        </div>
-        <div class="stat-item">
-          <div class="stat-number"><span>-</span>30<span>%</span></div>
-          <div class="stat-label">运营投放成本降低</div>
-        </div>
-        <div class="stat-item">
-          <div class="stat-number">153<span>%</span></div>
-          <div class="stat-label">CTR 提升（1.61%→4.07%）</div>
-        </div>
-        <div class="stat-item">
-          <div class="stat-number">600<span>+</span></div>
-          <div class="stat-label">广告标签出海任务</div>
-        </div>
-        <div class="stat-item">
-          <div class="stat-number">51</div>
-          <div class="stat-label">GDPR 单独审批项</div>
-        </div>
+        <div class="stat-item"><div class="stat-num"><span>+</span>60<span>%</span></div><div class="stat-label">投放转化率提升</div></div>
+        <div class="stat-item"><div class="stat-num"><span>-</span>30<span>%</span></div><div class="stat-label">运营投放成本降低</div></div>
+        <div class="stat-item"><div class="stat-num">153<span>%</span></div><div class="stat-label">CTR 提升</div></div>
+        <div class="stat-item"><div class="stat-num">600<span>+</span></div><div class="stat-label">广告标签出海任务</div></div>
+        <div class="stat-item"><div class="stat-num">51</div><div class="stat-label">GDPR 单独审批项</div></div>
       </div>
       <div class="project-body">
         <div class="accordion-item">
-          <button class="accordion-trigger" onclick="toggleAccordion('d1')">
-            <div class="accordion-trigger-left">
-              <div class="accordion-num">1</div>
-              <div class="accordion-title">第一阶段：ID 体系打通（数据基础建设）</div>
-            </div>
-            <svg class="accordion-icon" id="d1-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg>
+          <button class="accordion-trigger" onclick="toggleAcc('d1')">
+            <div class="accordion-left"><div class="accordion-num">1</div><div class="accordion-title">第一阶段：ID 体系打通（数据基础建设）</div></div>
+            <span class="accordion-icon" id="d1-icon">▾</span>
           </button>
           <div class="accordion-content" id="d1">
             <ul class="bullet-list">
-              <li>开发 <strong>OAID-UPID-DID 三 ID 映射表</strong>，解决跨系统用户识别问题，去除 pushtoken 表中所有重复对应关系，建立统一用户 ID 体系</li>
+              <li>开发 <strong>OAID-UPID-DID 三 ID 映射表</strong>，解决跨系统用户识别问题，建立统一用户 ID 体系</li>
               <li>推动 DMP 3.0 数据从 HQ 总部推送至欧洲大数据集群，实现跨集群数据打通</li>
-              <li>拉通大数据 DMP 平台与广告自研 DMP 平台数据，构建标签-人群-任务全关联维表，实现广告投放效果全链路可查</li>
+              <li>拉通大数据 DMP 平台与广告自研 DMP 平台数据，构建标签-人群-任务全关联维表</li>
             </ul>
           </div>
         </div>
         <div class="accordion-item">
-          <button class="accordion-trigger" onclick="toggleAccordion('d2')">
-            <div class="accordion-trigger-left">
-              <div class="accordion-num">2</div>
-              <div class="accordion-title">第二阶段：标签开发与 GDPR 合规</div>
-            </div>
-            <svg class="accordion-icon" id="d2-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg>
+          <button class="accordion-trigger" onclick="toggleAcc('d2')">
+            <div class="accordion-left"><div class="accordion-num">2</div><div class="accordion-title">第二阶段：标签开发与 GDPR 合规</div></div>
+            <span class="accordion-icon" id="d2-icon">▾</span>
           </button>
           <div class="accordion-content" id="d2">
             <ul class="bullet-list">
-              <li>主导 <strong>600+ 广告标签出海任务</strong>，系统梳理自有媒体标签（浏览器/信息流/华为音乐/华为视频等），完成三方 DMP 标签清洗</li>
+              <li>主导 <strong>600+ 广告标签出海任务</strong>，系统梳理自有媒体标签，完成三方 DMP 标签清洗</li>
               <li>与浏览器团队合作完成信息流用户画像标签融合，梳理 <strong>22 个融合标签</strong></li>
-              <li>梳理 52 个待开发广告标签，推进 GDPR 隐私审批流程 <strong>51 个</strong>（欧洲 GDPR 合规要求每个标签单独审批）</li>
+              <li>梳理 52 个待开发广告标签，推进 GDPR 隐私审批流程 <strong>51 个</strong></li>
               <li>开发自有媒体标签迁移流程脚本模板，实现标签迁移自动化</li>
             </ul>
           </div>
         </div>
         <div class="accordion-item">
-          <button class="accordion-trigger" onclick="toggleAccordion('d3')">
-            <div class="accordion-trigger-left">
-              <div class="accordion-num">3</div>
-              <div class="accordion-title">第三阶段：标签质量监控体系</div>
-            </div>
-            <svg class="accordion-icon" id="d3-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg>
+          <button class="accordion-trigger" onclick="toggleAcc('d3')">
+            <div class="accordion-left"><div class="accordion-num">3</div><div class="accordion-title">第三阶段：标签质量监控体系</div></div>
+            <span class="accordion-icon" id="d3-icon">▾</span>
           </button>
           <div class="accordion-content" id="d3">
             <ul class="bullet-list">
               <li>从 0 搭建广告标签准确性报表（覆盖<strong>标签覆盖率 / 准确率 / 时效性</strong>三维度）</li>
               <li>搭建广告标签投放效果报表、标签统计报表，形成<strong>三套监控报表体系</strong></li>
-              <li>优化 10 个高频使用标签，结合产品侧优化，最终实现：<br>
-                投放转化率 <strong class="highlight">+60%</strong> · 运营投放成本 <strong class="highlight">-30%</strong> · CTR <strong class="highlight">+60%</strong></li>
+              <li>优化 10 个高频使用标签：投放转化率 <strong class="highlight">+60%</strong> · 运营投放成本 <strong class="highlight">-30%</strong> · CTR <strong class="highlight">+60%</strong></li>
             </ul>
           </div>
         </div>
         <div class="accordion-item">
-          <button class="accordion-trigger" onclick="toggleAccordion('d4')">
-            <div class="accordion-trigger-left">
-              <div class="accordion-num">4</div>
-              <div class="accordion-title">第四阶段：私有人群包体系建设</div>
-            </div>
-            <svg class="accordion-icon" id="d4-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg>
+          <button class="accordion-trigger" onclick="toggleAcc('d4')">
+            <div class="accordion-left"><div class="accordion-num">4</div><div class="accordion-title">第四阶段：私有人群包体系建设</div></div>
+            <span class="accordion-icon" id="d4-icon">▾</span>
           </button>
           <div class="accordion-content" id="d4">
             <ul class="bullet-list">
               <li>通过私有人群包测试，定位广告平台"定向突破"功能存在定向不准问题，推动产品侧关闭该功能，<strong>降低运营投放成本 30%</strong></li>
-              <li>打通自动化深度转化私有人群包能力与搜索意图私有人群包能力</li>
               <li>为运营活动创建私有人群包 <strong>11 个</strong>，全程跟踪 CTR 从 <strong>1.61% 提升至 4.07%</strong>（提升 <strong class="highlight">153%</strong>）</li>
               <li>基于用户画像与 RFM 模型，构建分行业/分国家种子人群包，通过 Lookalike 扩展，供广告主直接投放</li>
             </ul>
@@ -1388,39 +1621,24 @@
       </div>
     </div>
 
-    <!-- Travel clients -->
+    <!-- Travel -->
     <div class="project-card">
-      <div class="project-card-header">
-        <div class="project-badge">文旅 · 多国客户矩阵</div>
+      <div class="project-header">
+        <div class="project-badge">🌍 文旅 · 多国客户矩阵</div>
         <div class="project-title">欧洲文旅多国客户矩阵</div>
-        <div class="project-subtitle">马德里旅游局 · 加泰罗尼亚 · 土耳其旅游局 · 土耳其航空 · KLM · 意大利铁路局等</div>
+        <div class="project-subtitle">马德里旅游局 · 加泰罗尼亚 · 土耳其旅游局 · 土耳其航空 · 汉莎航空 · 撒丁岛旅游局 · KLM · 意大利铁路局等</div>
       </div>
       <div class="project-stats">
-        <div class="stat-item">
-          <div class="stat-number">12<span>%+</span></div>
-          <div class="stat-label">加泰天气计划 CTR 突破</div>
-        </div>
-        <div class="stat-item">
-          <div class="stat-number">3000<span>万+</span></div>
-          <div class="stat-label">加泰品牌传播总曝光</div>
-        </div>
-        <div class="stat-item">
-          <div class="stat-number">2.5<span>万</span></div>
-          <div class="stat-label">旗舰店沙龙当日客流</div>
-        </div>
-        <div class="stat-item">
-          <div class="stat-number">8<span>轮</span></div>
-          <div class="stat-label">土耳其航空线上投放</div>
-        </div>
+        <div class="stat-item"><div class="stat-num">12<span>%+</span></div><div class="stat-label">加泰天气 CTR</div></div>
+        <div class="stat-item"><div class="stat-num">3000<span>万+</span></div><div class="stat-label">品牌传播总曝光</div></div>
+        <div class="stat-item"><div class="stat-num">2.5<span>万</span></div><div class="stat-label">沙龙当日客流</div></div>
+        <div class="stat-item"><div class="stat-num">8<span>轮</span></div><div class="stat-label">土耳其航空投放</div></div>
       </div>
       <div class="project-body">
         <div class="accordion-item">
-          <button class="accordion-trigger" onclick="toggleAccordion('t1')">
-            <div class="accordion-trigger-left">
-              <div class="accordion-num">A</div>
-              <div class="accordion-title">加泰罗尼亚旅游局（欧洲文旅最大预算项目）</div>
-            </div>
-            <svg class="accordion-icon" id="t1-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg>
+          <button class="accordion-trigger" onclick="toggleAcc('t1')">
+            <div class="accordion-left"><div class="accordion-num">A</div><div class="accordion-title">加泰罗尼亚旅游局（欧洲文旅最大预算项目）</div></div>
+            <span class="accordion-icon" id="t1-icon">▾</span>
           </button>
           <div class="accordion-content" id="t1">
             <p>欧洲文旅最大预算项目，围绕 Super App 生态场景，结合"加泰美食年""高迪百年"及"2026 世界建筑之都"等核心内容主题，参与搭建多版位组合传播方案，推动<strong>华为天气四季计划 CTR 突破 <span class="highlight">12%</span></strong>。</p>
@@ -1428,36 +1646,27 @@
           </div>
         </div>
         <div class="accordion-item">
-          <button class="accordion-trigger" onclick="toggleAccordion('t2')">
-            <div class="accordion-trigger-left">
-              <div class="accordion-num">B</div>
-              <div class="accordion-title">马德里城市旅游局（华为生态一体化传播方案）</div>
-            </div>
-            <svg class="accordion-icon" id="t2-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg>
+          <button class="accordion-trigger" onclick="toggleAcc('t2')">
+            <div class="accordion-left"><div class="accordion-num">B</div><div class="accordion-title">马德里城市旅游局（华为生态一体化传播方案）</div></div>
+            <span class="accordion-icon" id="t2-icon">▾</span>
           </button>
           <div class="accordion-content" id="t2">
             <p>整合输出华为生态内首个 <strong>Celia AI 旅游局智能体</strong> + 同程跳转完成交易数据回传 + 浏览器打造特色内容路线 + 欧洲表盘上线的<strong>一体化传播方案</strong>，打通内容、互动与转化链路，推动项目实现全域内容化传播与生态化落地。</p>
           </div>
         </div>
         <div class="accordion-item">
-          <button class="accordion-trigger" onclick="toggleAccordion('t3')">
-            <div class="accordion-trigger-left">
-              <div class="accordion-num">C</div>
-              <div class="accordion-title">土耳其旅游局（BLS 品牌提升研究 + 消费者洞察沉淀）</div>
-            </div>
-            <svg class="accordion-icon" id="t3-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg>
+          <button class="accordion-trigger" onclick="toggleAcc('t3')">
+            <div class="accordion-left"><div class="accordion-num">C</div><div class="accordion-title">土耳其旅游局（BLS 品牌提升研究 + 消费者洞察沉淀）</div></div>
+            <span class="accordion-icon" id="t3-icon">▾</span>
           </button>
           <div class="accordion-content" id="t3">
             <p>不局限于投放执行与数据复盘，主动延伸至品牌效果研究，联合秒针团队输出完整 <strong>BLS 品牌提升研究报告</strong>，并沉淀土耳其旅游市场的消费者洞察与传播方法论，为后续同类文旅客户提案与策略制定提供可复用经验。</p>
           </div>
         </div>
         <div class="accordion-item">
-          <button class="accordion-trigger" onclick="toggleAccordion('t4')">
-            <div class="accordion-trigger-left">
-              <div class="accordion-num">D</div>
-              <div class="accordion-title">土耳其航空（8 轮投放 + 华为首个 DOOH 项目落地）</div>
-            </div>
-            <svg class="accordion-icon" id="t4-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg>
+          <button class="accordion-trigger" onclick="toggleAcc('t4')">
+            <div class="accordion-left"><div class="accordion-num">D</div><div class="accordion-title">土耳其航空（8 轮投放 + 华为首个 DOOH 项目落地）</div></div>
+            <span class="accordion-icon" id="t4-icon">▾</span>
           </button>
           <div class="accordion-content" id="t4">
             <p>通过中国代理与土耳其本地代理双线切入，持续推动合作深化，在稳定完成 <strong class="highlight">8 轮线上投放</strong>的基础上，于 2026 年落地<strong>华为首个 DOOH 项目</strong>，实现从数字广告投放到线下场景拓展的突破。</p>
@@ -1466,22 +1675,43 @@
       </div>
     </div>
 
-  </div>
-</section>
+  </div><!-- /projects -->
 
-<!-- EDUCATION -->
-<section class="section education-section" id="education">
-  <div class="section-inner">
-    <div class="section-title">EDUCATION</div>
-    <div class="section-heading">教育经历</div>
-    <div class="gold-divider"></div>
+  <!-- divider -->
+  <div class="cute-sep">
+    <div class="cute-sep-line" style="background:linear-gradient(to right,transparent,#c8a0e0, #d8c0f0,transparent)"></div>
+    <div class="cute-sep-deco">
+      <span class="cute-heart" style="color:#a870c8;font-size: 16px;">&#x2661;</span>
+      <span class="cute-heart" style="color:#a870c8;font-size: 11px;">&#x2661;</span>
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 26" width="34" height="22">
+        <path d="M20 13 Q15 3 6 3 Q0 7 2 13 Q0 19 6 23 Q15 23 20 13Z" fill="#d0b8e8" stroke="#a880c8" stroke-width="1.3"/>
+        <path d="M20 13 Q25 3 34 3 Q40 7 38 13 Q40 19 34 23 Q25 23 20 13Z" fill="#d0b8e8" stroke="#a880c8" stroke-width="1.3"/>
+        <ellipse cx="20" cy="13" rx="5" ry="5" fill="#8850b0" stroke="#a880c8" stroke-width="1.2"/>
+        <path d="M17 16 Q13 22 11 26" fill="none" stroke="#d0b8e8" stroke-width="1.6" stroke-linecap="round"/>
+        <path d="M23 16 Q27 22 29 26" fill="none" stroke="#d0b8e8" stroke-width="1.6" stroke-linecap="round"/>
+        <path d="M4 8 Q8 5 12 7" fill="none" stroke="#fff" stroke-width="0.9" opacity="0.55"/>
+        <path d="M36 8 Q32 5 28 7" fill="none" stroke="#fff" stroke-width="0.9" opacity="0.55"/>
+      </svg>
+      <span class="cute-heart" style="color:#a870c8;font-size: 11px;">&#x2661;</span>
+      <span class="cute-heart" style="color:#a870c8;font-size: 16px;">&#x2661;</span>
+    </div>
+    <div class="cute-sep-line" style="background:linear-gradient(to right,transparent,#c8a0e0, #d8c0f0,transparent)"></div>
+  </div>
+
+  <!-- ── 教育经历 ── -->
+  <div class="section-block fade-in" id="education">
+    <div class="section-head">
+      <span class="sec-ico">🎓</span>
+      <h2>教育经历</h2>
+      <span class="sec-en">education</span>
+    </div>
     <div class="edu-grid">
       <div class="edu-card">
         <div class="edu-degree">Master of Science</div>
         <div class="edu-school">伦敦大学学院（UCL）</div>
         <div class="edu-major">数据科学 · 硕士</div>
         <div class="edu-period">2019.09 — 2020.12</div>
-        <div class="edu-honours">
+        <div class="edu-badges">
           <span class="edu-badge gold">Distinction</span>
           <span class="edu-badge">专业前 3%</span>
           <span class="edu-badge">Python · R · ML</span>
@@ -1492,7 +1722,7 @@
         <div class="edu-school">牛津大学（Oxford）</div>
         <div class="edu-major">数学 · 硕士</div>
         <div class="edu-period">2020.09 — 2021.07</div>
-        <div class="edu-honours">
+        <div class="edu-badges">
           <span class="edu-badge">数论与逻辑</span>
           <span class="edu-badge">几何与拓扑</span>
           <span class="edu-badge">应用数学</span>
@@ -1503,7 +1733,7 @@
         <div class="edu-school">科克大学学院（UCC）</div>
         <div class="edu-major">精算数学 · 学士</div>
         <div class="edu-period">2015.09 — 2019.06</div>
-        <div class="edu-honours">
+        <div class="edu-badges">
           <span class="edu-badge gold">First Class Honours</span>
           <span class="edu-badge">精算专业第一名</span>
           <span class="edu-badge">12 门精算考试</span>
@@ -1512,129 +1742,206 @@
       </div>
     </div>
   </div>
-</section>
 
-<!-- CERTS -->
-<section class="section certs-section" id="certs">
-  <div class="section-inner">
-    <div class="section-title">CREDENTIALS</div>
-    <div class="section-heading">证书与资质</div>
-    <div class="gold-divider"></div>
+  <!-- divider -->
+  <div class="cute-sep">
+    <div class="cute-sep-line" style="background:linear-gradient(to right,transparent,#f8c0d8, #c8a0e0,transparent)"></div>
+    <div class="cute-sep-deco">
+      <span class="cute-heart" style="color:#f878a8;font-size: 16px;">&#x2661;</span>
+      <span class="cute-heart" style="color:#f878a8;font-size: 11px;">&#x2661;</span>
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 26" width="34" height="22">
+        <path d="M20 13 Q15 3 6 3 Q0 7 2 13 Q0 19 6 23 Q15 23 20 13Z" fill="#f8c8d8" stroke="#e898b8" stroke-width="1.3"/>
+        <path d="M20 13 Q25 3 34 3 Q40 7 38 13 Q40 19 34 23 Q25 23 20 13Z" fill="#f8c8d8" stroke="#e898b8" stroke-width="1.3"/>
+        <ellipse cx="20" cy="13" rx="5" ry="5" fill="#f06898" stroke="#e898b8" stroke-width="1.2"/>
+        <path d="M17 16 Q13 22 11 26" fill="none" stroke="#f8c8d8" stroke-width="1.6" stroke-linecap="round"/>
+        <path d="M23 16 Q27 22 29 26" fill="none" stroke="#f8c8d8" stroke-width="1.6" stroke-linecap="round"/>
+        <path d="M4 8 Q8 5 12 7" fill="none" stroke="#fff" stroke-width="0.9" opacity="0.55"/>
+        <path d="M36 8 Q32 5 28 7" fill="none" stroke="#fff" stroke-width="0.9" opacity="0.55"/>
+      </svg>
+      <span class="cute-heart" style="color:#f878a8;font-size: 11px;">&#x2661;</span>
+      <span class="cute-heart" style="color:#f878a8;font-size: 16px;">&#x2661;</span>
+    </div>
+    <div class="cute-sep-line" style="background:linear-gradient(to right,transparent,#f8c0d8, #c8a0e0,transparent)"></div>
+  </div>
+
+  <!-- ── 证书与资质 ── -->
+  <div class="section-block fade-in" id="certs">
+    <div class="section-head">
+      <span class="sec-ico">📜</span>
+      <h2>证书与资质</h2>
+      <span class="sec-en">credentials</span>
+    </div>
     <div class="certs-grid">
       <div class="cert-item">
-        <div class="cert-icon">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="6"/><path d="M15.477 12.89L17 22l-5-3-5 3 1.523-9.11"/></svg>
-        </div>
-        <div class="cert-content">
+        <span class="cert-ico">🏅</span>
+        <div>
           <div class="cert-name">北美精算师（ASA）</div>
           <div class="cert-desc">Society of Actuaries · 12 门精算考试通过</div>
         </div>
       </div>
       <div class="cert-item">
-        <div class="cert-icon">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8m-4-4v4"/></svg>
-        </div>
-        <div class="cert-content">
+        <span class="cert-ico">🖥️</span>
+        <div>
           <div class="cert-name">华为任职资格</div>
           <div class="cert-desc">技术族-数据开发 3 级 · 营销族-数据产品云运营 4 级</div>
         </div>
       </div>
       <div class="cert-item">
-        <div class="cert-icon">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01z"/></svg>
-        </div>
-        <div class="cert-content">
+        <span class="cert-ico">⭐</span>
+        <div>
           <div class="cert-name">华为绩效三连 A</div>
           <div class="cert-desc">公司级高潜员工</div>
         </div>
       </div>
       <div class="cert-item">
-        <div class="cert-icon">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15.3 15.3 0 014 10 15.3 15.3 0 01-4 10 15.3 15.3 0 01-4-10 15.3 15.3 0 014-10z"/></svg>
-        </div>
-        <div class="cert-content">
+        <span class="cert-ico">🌐</span>
+        <div>
           <div class="cert-name">中英双语</div>
           <div class="cert-desc">8 年欧洲学习与工作经历，可作为工作语言</div>
         </div>
       </div>
       <div class="cert-item">
-        <div class="cert-icon">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
-        </div>
-        <div class="cert-content">
+        <span class="cert-ico">🛡️</span>
+        <div>
           <div class="cert-name">GDPR 隐私合规</div>
           <div class="cert-desc">欧洲广告数据合规全流程实践，51 项标签独立审批经验</div>
         </div>
       </div>
     </div>
   </div>
-</section>
 
-<!-- FOOTER -->
+</div><!-- /container -->
+
+<!-- ══ FOOTER ══ -->
 <footer>
-  <span>刘锦</span> · AdTech Solutions &amp; Data Intelligence · 广东深圳 / 马德里 · 更新于 2026
+  <div>✦ &nbsp;<span class="ft-name">刘锦</span>&nbsp; · &nbsp;AdTech Solutions &amp; Data Intelligence&nbsp; · &nbsp;广东深圳 / 马德里&nbsp; · &nbsp;updated 2026&nbsp; ✦</div>
+  <div class="ft-sub">♡ made with love · 用心制作 ♡</div>
 </footer>
 
 <script>
-  // ── Mobile menu ──
-  function toggleMenu() {
-    const links = document.getElementById('navLinks');
-    links.classList.toggle('mobile-open');
-  }
-  function closeMenu() {
-    document.getElementById('navLinks').classList.remove('mobile-open');
-  }
-  document.addEventListener('click', function(e) {
-    const nav = document.querySelector('nav');
-    if (!nav.contains(e.target)) closeMenu();
-  });
+/* ══ Timeline expand/collapse ══ */
+function toggleExp(id) {
+  const content = document.getElementById(id);
+  const btn     = document.getElementById(id + '-btn');
+  const isOpen  = content.classList.contains('open');
+  content.classList.toggle('open', !isOpen);
+  btn.textContent = isOpen ? '展开 ▾' : '收起 ▴';
+}
 
-  // ── Timeline expand/collapse ──
-  function toggleExp(id) {
-    const content = document.getElementById(id);
-    const btn = document.getElementById(id + '-btn');
-    const isOpen = content.classList.contains('open');
-    content.classList.toggle('open', !isOpen);
-    btn.classList.toggle('open', !isOpen);
-    btn.innerHTML = (!isOpen ? '收起详情' : '展开详情') + ' <span class="chevron">▾</span>';
+/* ══ Accordion ══ */
+function toggleAcc(id) {
+  const content = document.getElementById(id);
+  const icon    = document.getElementById(id + '-icon');
+  const isOpen  = content.classList.contains('open');
+  content.classList.toggle('open', !isOpen);
+  if (icon) icon.classList.toggle('open', !isOpen);
+}
+
+/* ══ Skill category (mobile accordion) ══ */
+function toggleSkillCat(headEl) {
+  headEl.closest('.skill-cat-box').classList.toggle('sk-open');
+}
+
+/* ══ Particle canvas ══ */
+(function () {
+  const canvas = document.getElementById('particle-canvas');
+  if (!canvas) return;
+  const ctx = canvas.getContext('2d');
+  let W, H;
+
+  function resize() {
+    W = canvas.width  = canvas.offsetWidth;
+    H = canvas.height = canvas.offsetHeight;
+  }
+  resize();
+  window.addEventListener('resize', resize);
+
+  const HEART_COLORS = ['#f878a8', '#c8a0e0', '#90c8e8', '#f0a8c8', '#f0d890'];
+  const HEART_COUNT = 36;
+
+  function makeHeart(initial) {
+    const size = 7 + Math.random() * 10;
+    return {
+      x: Math.random() * W,
+      y: initial ? Math.random() * H : H + size * 2 + Math.random() * 36,
+      size,
+      speed: 0.16 + Math.random() * 0.34,
+      drift: (Math.random() - 0.5) * 0.28,
+      phase: Math.random() * Math.PI * 2,
+      pulse: 0.9 + Math.random() * 0.25,
+      rotation: (Math.random() - 0.5) * 0.36,
+      alpha: 0.32 + Math.random() * 0.26,
+      color: HEART_COLORS[Math.floor(Math.random() * HEART_COLORS.length)]
+    };
   }
 
-  // ── Accordion ──
-  function toggleAccordion(id) {
-    const content = document.getElementById(id);
-    const icon = document.getElementById(id + '-icon');
-    const isOpen = content.classList.contains('open');
-    content.classList.toggle('open', !isOpen);
-    icon.classList.toggle('open', !isOpen);
+  const hearts = Array.from({ length: HEART_COUNT }, () => makeHeart(true));
+
+  function drawHeart(p) {
+    const wobble = Math.sin(p.phase) * 0.08;
+    const s = p.size * (p.pulse + Math.sin(p.phase * 1.7) * 0.05);
+
+    ctx.save();
+    ctx.translate(p.x, p.y);
+    ctx.rotate(p.rotation + wobble);
+    ctx.beginPath();
+    ctx.moveTo(0, s * 0.34);
+    ctx.bezierCurveTo(-s * 1.05, -s * 0.28, -s * 0.66, -s * 1.08, 0, -s * 0.62);
+    ctx.bezierCurveTo(s * 0.66, -s * 1.08, s * 1.05, -s * 0.28, 0, s * 0.34);
+    ctx.closePath();
+    ctx.fillStyle = p.color + Math.round(p.alpha * 255).toString(16).padStart(2, '0');
+    ctx.strokeStyle = 'rgba(255,255,255,0.66)';
+    ctx.lineWidth = 1.1;
+    ctx.fill();
+    ctx.stroke();
+    ctx.restore();
   }
 
-  // ── Skills accordion (mobile only) ──
-  function initSkillAccordion() {
-    const isMobile = () => window.innerWidth <= 768;
-    document.querySelectorAll('.skill-cat-title').forEach(function(title) {
-      title.addEventListener('click', function() {
-        if (!isMobile()) return;
-        const cat = this.closest('.skill-category');
-        cat.classList.toggle('sk-open');
-      });
+  function frame() {
+    ctx.clearRect(0, 0, W, H);
+    hearts.forEach(p => {
+      p.phase += 0.018;
+      p.y -= p.speed;
+      p.x += Math.sin(p.phase) * 0.18 + p.drift;
+
+      if (p.x < -p.size * 2) p.x = W + p.size;
+      if (p.x > W + p.size * 2) p.x = -p.size;
+      if (p.y < -p.size * 2) Object.assign(p, makeHeart(false));
+
+      drawHeart(p);
     });
+    requestAnimationFrame(frame);
   }
-  initSkillAccordion();
+  frame();
+})();
 
-  // ── Smooth active nav highlighting ──
-  const sections = document.querySelectorAll('section[id]');
-  const navAs = document.querySelectorAll('.nav-links a');
-  window.addEventListener('scroll', () => {
-    let current = '';
-    sections.forEach(s => {
-      if (window.scrollY >= s.offsetTop - 80) current = s.id;
-    });
-    navAs.forEach(a => {
-      a.style.color = a.getAttribute('href') === '#' + current
-        ? 'var(--gold)'
-        : 'rgba(255,255,255,0.8)';
-    });
-  }, { passive: true });
+/* ══ Typewriter ══ */
+(function () {
+  const el = document.getElementById('typewriter-target');
+  if (!el) return;
+  const phrases = [
+    'AdTech Solutions & Data Intelligence',
+    '广告科技 · 数据智能 · 商业落地',
+    'Go-to-China Solution Lead · Huawei Europe',
+  ];
+  let pi = 0, ci = 0, del = false;
+  function tick() {
+    const cur = phrases[pi];
+    el.textContent = del ? cur.slice(0, --ci) : cur.slice(0, ++ci);
+    if (!del && ci === cur.length) { del = true; setTimeout(tick, 2000); return; }
+    if (del && ci === 0)           { del = false; pi = (pi + 1) % phrases.length; }
+    setTimeout(tick, del ? 38 : 78);
+  }
+  setTimeout(tick, 900);
+})();
+
+/* ══ Scroll fade-in ══ */
+(function () {
+  const obs = new IntersectionObserver(entries => {
+    entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+  }, { threshold: 0.08 });
+  document.querySelectorAll('.fade-in').forEach(el => obs.observe(el));
+})();
 </script>
 </body>
 </html>
