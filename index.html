@@ -1139,7 +1139,28 @@ footer .ft-sub { font-size: 11.5px; color: rgba(255,255,255,0.32); margin-top: 6
 
 <!-- ══ FIXED NAV ══ -->
 <nav>
-  <div class="nav-logo">🐻 刘锦</div>
+  <div class="nav-logo"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 44 34" width="30" height="23" style="display:inline-block;vertical-align:middle;margin-right:5px">
+    <!-- fluffy cloud body — overlapping same-color circles merge seamlessly -->
+    <circle  cx="8"  cy="20" r="7"    fill="#c6dde8"/>
+    <circle  cx="15" cy="14" r="8.5"  fill="#c6dde8"/>
+    <circle  cx="24" cy="11" r="10"   fill="#c6dde8"/>
+    <circle  cx="33" cy="14" r="8"    fill="#c6dde8"/>
+    <circle  cx="39" cy="20" r="6.5"  fill="#c6dde8"/>
+    <ellipse cx="22" cy="24" rx="20"  ry="10" fill="#c6dde8"/>
+    <!-- inner highlight — slightly lighter center gives soft volume -->
+    <ellipse cx="22" cy="21" rx="15"  ry="8"  fill="#d8ecf4" opacity="0.7"/>
+    <!-- blush cheeks -->
+    <ellipse cx="13" cy="25" rx="3.5" ry="2.2" fill="rgba(210,140,118,0.28)"/>
+    <ellipse cx="31" cy="25" rx="3.5" ry="2.2" fill="rgba(210,140,118,0.28)"/>
+    <!-- eyes -->
+    <ellipse cx="16" cy="21" rx="1.6" ry="1.9" fill="#2c3e4a"/>
+    <ellipse cx="28" cy="21" rx="1.6" ry="1.9" fill="#2c3e4a"/>
+    <!-- eye shine -->
+    <circle  cx="16.9" cy="20.1" r="0.75" fill="rgba(255,255,255,0.85)"/>
+    <circle  cx="28.9" cy="20.1" r="0.75" fill="rgba(255,255,255,0.85)"/>
+    <!-- smile -->
+    <path d="M 17,26 Q 22,31 27,26" fill="none" stroke="#3d6e7e" stroke-width="1.4" stroke-linecap="round"/>
+  </svg>刘锦</div>
   <ul class="nav-links">
     <li><a href="#advantage">核心优势</a></li>
     <li><a href="#skills">技能矩阵</a></li>
@@ -1329,7 +1350,7 @@ footer .ft-sub { font-size: 11.5px; color: rgba(255,255,255,0.32); margin-top: 6
           <div class="timeline-content" id="exp1">
             <div class="achievement-grid">
               <div class="achievement-box">
-                <span class="achievement-num">$2.23M</span>
+                <span class="achievement-num">$XM</span>
                 <div class="achievement-label">年度净收入</div>
               </div>
               <div class="achievement-box">
@@ -1347,14 +1368,16 @@ footer .ft-sub { font-size: 11.5px; color: rgba(255,255,255,0.32); margin-top: 6
             </div>
             <div class="sub-head">✦ 商业达成</div>
             <ul class="bullet-list">
-              <li>带领 3 人初创团队实现年度净收入 <strong>2.23M 美元</strong>，以 203% 完成率超额达成全年目标</li>
+              <li>带领 3 人初创团队实现年度净收入 <strong>$XM</strong>，以 203% 完成率超额达成全年目标</li>
               <li>累计交付 15 个重点客户、26 次投放项目，覆盖头部奢侈品（杰尼亚 ZEGNA、PRADA、CANALI、LORO PIANA）及多国文旅（马德里旅游局、加泰罗尼亚旅游局、土耳其旅游局、意大利铁路局、KLM 荷航、土耳其航空、汉莎航空等），客户满意度 100%，复投率 <strong>70%+</strong></li>
               <li>支撑欧洲区 100+ 项目拓展，主导 <strong>100+ 份 Media Plan 设计</strong>；推动 15+ 次特商及激励申请流程，形成<strong>全球首个欧洲入海标准流程</strong></li>
               <li>负责华为 Petal Ads 欧洲代理商合作政策设计，围绕 L1 服务商拓展搭建返点结构、合作机制及政策建议；在确保合规的前提下，统筹渠道激励、业务拓展与风险控制，输出首轮合作方案及推荐路径，推动形成"L2 自主拓客、L1 负责交付落地"的合作模式，支持欧洲代理生态扩展，降低华为直接拓展压力，并带动代理侧实现超 <strong>1M</strong> 收入</li>
             </ul>
             <div class="sub-head">✦ 方案与效率体系</div>
             <ul class="bullet-list">
-              <li>开发 <strong>Media Plan 自动化计算器</strong>（输入金额自动输出 offer，效率提升 100%）</li>
+              <li>独立开发 <strong>Media Plan 自动化生成工具</strong>，实现方案产出流程标准化与自动化，直接节约约 1 FTE 人力成本。</li>
+              <li>独立开发 <strong>伙伴商业模式测算与自动化报告工具</strong>，赋能欧洲区 BD 团队快速评估合作价值、明确拓展路径并提升客户沟通效率。</li>
+              <li>组织开展 10+ 场内部培训，覆盖解决方案方法论、工具使用、商业化测算逻辑及典型案例复盘，推动团队方案能力与销售拓展能力规模化提升。</li>
               <li>搭建项目交付全景图 Checklist（合约/竞价双版本，22 节点全流程）</li>
               <li>输出 15+ 套标准化工具（拓展提案模板/周报模板/结案报告模板/素材审核规则等）</li>
               <li>沉淀奢侈品 &amp; 文旅行业端到端 SOP，将大客户经验转化为可复制范式</li>
@@ -1436,8 +1459,8 @@ footer .ft-sub { font-size: 11.5px; color: rgba(255,255,255,0.32); margin-top: 6
         <div class="stat-item"><div class="stat-num">3.32<span>亿+</span></div><div class="stat-label">累计曝光量</div></div>
         <div class="stat-item"><div class="stat-num">5.05<span>%</span></div><div class="stat-label">平均 CTR</div></div>
         <div class="stat-item"><div class="stat-num">219<span>%</span></div><div class="stat-label">KPI 完成率</div></div>
-        <div class="stat-item"><div class="stat-num">€<span>1M+</span></div><div class="stat-label">总投放预算</div></div>
-        <div class="stat-item"><div class="stat-num">€<span>800K</span></div><div class="stat-label">2026 续约规模</div></div>
+        <div class="stat-item"><div class="stat-num">€<span>XM+</span></div><div class="stat-label">总投放预算</div></div>
+        <div class="stat-item"><div class="stat-num">€<span>X00K</span></div><div class="stat-label">2026 续约规模</div></div>
       </div>
       <div class="project-body">
         <div class="accordion-item">
@@ -1457,12 +1480,12 @@ footer .ft-sub { font-size: 11.5px; color: rgba(255,255,255,0.32); margin-top: 6
           <button class="accordion-trigger" onclick="toggleAcc('z2')">
             <div class="accordion-left">
               <div class="accordion-num">②</div>
-              <div class="accordion-title">转化效果证明（OAID 全链路漏斗 + 归因体系升级）</div>
+              <div class="accordion-title">转化效果证明（数据已模糊化处理）（OAID 全链路漏斗 + 归因体系升级）</div>
             </div>
             <span class="accordion-icon" id="z2-icon">▾</span>
           </button>
           <div class="accordion-content" id="z2">
-            <p>基于 OAID 搭建全链路转化漏斗：11 月共有 <strong>98,387</strong> 名华为用户访问杰尼亚电商页面，其中 <strong>4,729</strong> 人曾被华为广告曝光、<strong>422</strong> 人点击广告；通过 OAID 跨平台 ID 匹配，最终关联出 <strong>54 笔成交</strong>，估算 GMV 约 <strong class="highlight">¥50 万</strong>（AOV ¥10,000）。</p>
+            <p>基于 OAID 搭建全链路转化漏斗：11 月，华为平台为杰尼亚电商页面带来近 <strong>10 万级</strong>用户访问，其中广告触达用户达到<strong>数千级</strong>，点击用户达到<strong>数百级</strong>。经 OAID 跨平台 ID 匹配，最终关联出 <strong>XX 笔成交</strong>，贡献近 <strong class="highlight">XX 万元 GMV</strong>，AOV 约为万元级。</p>
             <p>进一步推动 Sensors Data 归因升级方案，主动与神策团队对接，申请专项预算并完成 license 采购，推动归因体系从第一阶段的 <strong>UTM 加参归因</strong>升级至 <strong>ID 级跨会话归因</strong>，显著提升转化链路的可追踪性与归因可信度。</p>
           </div>
         </div>
